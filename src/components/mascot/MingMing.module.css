@@ -1,0 +1,170 @@
+/* MingMing: fixed in the bottom-right corner, only the cat itself is clickable. */
+.wrap {
+  position: fixed;
+  right: 14px;
+  bottom: 12px;
+  z-index: 65;
+  width: 62px;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .wrap {
+    right: 24px;
+    bottom: 18px;
+    width: 92px;
+  }
+}
+
+/* Sticker outline so the black cat reads on dark and lavender pages alike */
+.cat {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  filter: drop-shadow(1.5px 0 0 #c9b8ff) drop-shadow(-1.5px 0 0 #c9b8ff) drop-shadow(0 1.5px 0 #c9b8ff)
+    drop-shadow(0 -1.5px 0 #c9b8ff);
+}
+.cat:focus-visible {
+  outline: 2px solid #c9b8ff;
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  transform-origin: 50% 100%;
+}
+.head {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.25s ease;
+}
+.pupils {
+  transition: transform 0.1s ease-out;
+}
+.tail {
+  transform-origin: 84px 120px;
+}
+
+/* Curious: head tilt (an expression, so it stays even with reduced motion) */
+.curious .head {
+  transform: rotate(-9deg);
+}
+
+/* Speech bubble */
+.bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 30%;
+  width: max-content;
+  max-width: 190px;
+  padding: 6px 10px;
+  border: 2px solid #0b0910;
+  border-radius: 14px;
+  background: #fff;
+  color: #0b0910;
+  font: 600 12px/1.3 var(--font-sans);
+  box-shadow: 3px 3px 0 #8b5cf6;
+  pointer-events: none;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: -7px;
+  width: 11px;
+  height: 11px;
+  background: #fff;
+  border-right: 2px solid #0b0910;
+  border-bottom: 2px solid #0b0910;
+  transform: rotate(45deg);
+}
+
+.heart {
+  position: absolute;
+  top: 0;
+  color: #f2a7c3;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+/* Movement only when the visitor hasn't asked for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .tail {
+    animation: wag 2.6s ease-in-out infinite;
+  }
+  .sleep .tail {
+    animation-duration: 5s;
+  }
+  .sleep .svg {
+    animation: breathe 3.2s ease-in-out infinite;
+  }
+  .playful .svg {
+    animation: hop 0.45s ease-out 2;
+  }
+  .chaotic .svg {
+    animation: shake 0.12s linear infinite;
+  }
+  .bubble {
+    animation: pop 0.18s ease-out;
+  }
+}
+
+@keyframes wag {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.97);
+  }
+}
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes shake {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(-2px, 1px) rotate(-3deg);
+  }
+  50% {
+    transform: translate(2px, -1px) rotate(3deg);
+  }
+  75% {
+    transform: translate(-1px, -1px) rotate(-2deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
