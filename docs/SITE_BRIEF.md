@@ -1,0 +1,151 @@
+# Site Brief: Freesia Mae Masakayan Portfolio
+
+Draft, December 9, 2026. This is the agreed plan. The code in this repo is still
+the single-page **prototype**; the multi-page site is built step by step from
+this brief (see "Workflow" at the end).
+
+## 1. Goals
+
+- Build approach: reuse the existing prototype and reorganize it into a multi-page site.
+- Purpose, in order: (1) job applications, (2) freelance clients, (3) personal brand.
+- Visitors: tech recruiters and hiring managers, real estate and photography/production
+  contacts, small businesses, personal network. Local and remote.
+- Title under the name: "Intelligent Systems Student Building Apps, AI, and Visuals"
+- Launch: no deadline. All pages launch together once each one is approved.
+
+## 2. Pages
+
+| Page | Look | Notes |
+|---|---|---|
+| Home `/` | Dark | Hero, featured project, highlights |
+| About `/about` | Decided in design phase | Playful first-person story |
+| Projects `/projects` + `/projects/[slug]` | Dark | Filters and search, case studies |
+| Experience `/experience` | Dark | Timeline |
+| Credentials `/credentials` | Lavender | Cat badges |
+| Skills `/skills` | Dark | 1–5 self-rated meters |
+| Services `/services` | Lavender | 5 services, email inquiry templates |
+| Creative `/creative` | Lavender | "Coming soon" with MingMing |
+| Contact `/contact` | Lavender | Email, links, booking |
+| Notes `/notes` | – | Built, hidden until the first post |
+| 404 | Lavender | Chaotic MingMing |
+
+## 3. Look and feel
+
+- Mix: dark pixel base for tech pages; lavender cat-sticker panels for friendly pages;
+  yellow used sparingly. Dark only (no light mode). English only.
+- Card style: dark cards with original pixel-art night banners (riycreatess reference)
+  for projects and other card sections. Banner art must be original.
+- Mascot: **MingMing**, a black sticker cat. Moods change with page state and interaction:
+  sleepy (loading, idle), curious guide (near buttons, end of page), playful (single click),
+  grumpy (double click), chaotic gremlin (rapid clicks, 404), judgy (skipping key content).
+  Reduced motion: expressions change, no movement. Lines never cover buttons or text.
+- Effects: circuit + filament background on dark pages only; MingMing in fixed spots;
+  sticker-style cursors; first-visit loading screen. No cursor-following cat, no page
+  transitions. Visitors can switch effects off.
+- Images: pixel full body (Home hero, purple portal); pixel bust (profile card, share image);
+  real photo (About); anime illustration (Creative, Contact).
+
+## 4. Content
+
+**Home (above the fold):** name, title, pixel full body, MingMing, availability line,
+"IT Specialist – AI" chip, buttons (View Projects, Hire Me, Request Resume), current status.
+
+**About:** playful, first person. Shows city, school, year level, expected graduation,
+languages, org roles. Not shown: hobbies list, address, phone, age.
+
+**Projects** (all Completed):
+- CheckMuna. Roles: project lead, mobile UI/UX, Flutter development, dataset collection
+  and annotation, model training and evaluation, web dashboard, research writing.
+  Team named (Gandia, Tolentino) and adviser named. No accuracy numbers until the journal
+  paper is published. Screenshots allowed, no real product data.
+- CommuniKasyon: frontend developer and designer.
+- Brain Burst Game.
+- Untold Diaries: layout design; 5-person team; live link https://untold-diaries.vercel.app/ ;
+  screenshots may be taken from the live site.
+- Coming soon: 2 AI/ML and 2 Data Analyst cards, clearly labeled.
+- Add a "Data Analysis" category; hide empty categories. Robot car removed.
+
+**Experience:** education; HR Data Analyst Intern, company shown as "Confidential",
+Jan 2027 – Apr 2027, "Upcoming · details coming soon"; one-line VA entry (no details);
+8 org roles as separate entries:
+
+| Organization | Role | Years |
+|---|---|---|
+| LSPU San Pablo COMELEC | Chairperson | 2025–2027 |
+| LSPU San Pablo COMELEC | Public Information Officer | 2023–2025 |
+| LSPU Federal COMELEC | Finance Manager | 2025–2027 |
+| OCTA & ALGO COMELEC | Chairperson | 2025–2027 |
+| OCTA | Class Representative (BSCS 2A, 3IS1, 4IS1) | 2024–2027 |
+| ALGO | Class Representative (BSCS 2A, 3IS1, 4IS1) | 2024–2027 |
+| LSPU San Pablo Computer Club | BSCS 1A Representative | 2023–2024 |
+| Semicolon Club | Photographer | S.Y. 2023–2024 |
+
+**Credentials:** 18 Credly badges (credly.com/users/xxia.fxr). 13 in the main view; the 5
+basic Cisco digital-literacy badges in a collapsed "More badges" group. IT Specialist – AI
+featured. No non-Credly certificates for now.
+
+**Skills:** 1–5 meters labeled "self-rated"; Freesia rates each one. Badge skills included,
+each labeled with its badge.
+
+**Services:** UI/UX and layout design; websites; mobile apps (Flutter); AI and computer
+vision prototypes; data cleaning, analysis, and dashboards. No prices. Each service has a
+pre-formatted, copyable email inquiry template (Copy / Open in email), plus a booking link
+(Cal.com or Calendly).
+
+**Creative:** "Coming soon" screen until visuals exist.
+
+**Contact:** masakayan.freesia30@gmail.com (plain text + copy button), LinkedIn
+(linkedin.com/in/freesia-masakayan), GitHub (github.com/seyahhh), Credly. Email link only,
+no form. No phone number.
+
+**Resume:** by request only, through a "Request Resume" email template.
+
+**Notes:** built, hidden until the first post.
+
+## 5. Technical and process
+
+- Next.js, TypeScript, Tailwind CSS. Content in commented TypeScript data files; editing
+  guide in the README.
+- GitHub: `seyahhh/portfolio`, public. Freesia pushes each approved step.
+- Hosting: free Vercel address; Vercel Web Analytics on.
+- Reviews: preview links (hosted pages for Phases 2–3; Vercel previews from Phase 4).
+- Decisions: visual details decided and listed after each step; anything about Freesia
+  (text, facts, what is shown) is always asked first.
+
+## 6. Still needed (Phase 1)
+
+1. Real photo for About
+2. Expected graduation month and year
+3. Home availability line and current status wording
+4. Screenshots and repo/demo links: CheckMuna, CommuniKasyon, Brain Burst
+5. Brain Burst details (how it works, year); year/course for CommuniKasyon and Untold Diaries
+6. 1–5 rating for every skill
+7. Cal.com or Calendly booking link
+8. Approval of email template wording
+9. Updated resume (sent on request, kept off the site)
+10. Vercel account linked to GitHub
+
+## 7. To decide in Phase 2 (design)
+
+- Credentials look: lavender cat sheet, dark banner cards, or a blend
+- About page: dark or lavender
+- Original pixel banners per category; MingMing in them or not
+- MingMing final design, mood details, English lines
+- Sticker-style cursors and loading screen
+
+## Workflow
+
+Every phase ends with an approval gate.
+
+0. Discovery (done) → this brief
+1. Content inventory (section 6)
+2. Design direction: style sheet + sample Home hero mockup
+3. Site map and wireframes (desktop + mobile, every page)
+4. Foundation: multi-page layout, nav, footer, shared components, data files
+5. Pages one at a time: Home → Projects + case studies → About → Experience →
+   Credentials → Skills → Services → Creative → Contact → 404/Notes.
+   Per page: confirm content → wireframe → build → test → preview → revise → sign-off
+6. Site-wide extras (each opt-in)
+7. Full QA (build, links, responsive, accessibility, reduced motion, facts check)
+8. Launch on Vercel
+9. Handover guide
