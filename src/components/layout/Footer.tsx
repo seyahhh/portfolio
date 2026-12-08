@@ -1,6 +1,6 @@
 import { profile } from "@/data/profile";
 import { hasHref } from "@/lib/utils";
-import { PixelCatToggle } from "./PixelCat";
+import { MingMingToggle } from "@/components/mascot/MingMing";
 import { FxToggle } from "@/components/background/CircuitFilaments";
 
 export function Footer() {
@@ -24,7 +24,7 @@ export function Footer() {
         )}
         <div className="flex items-center gap-5">
           <FxToggle />
-          <PixelCatToggle />
+          <MingMingToggle />
           <p className="font-pixel text-[10px] uppercase text-mute/70" aria-hidden="true">
             ▲▲▼▼◀▶◀▶ B A
           </p>

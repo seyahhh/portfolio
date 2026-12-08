@@ -8,7 +8,8 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { EasterEgg } from "@/components/layout/EasterEgg";
-import { PixelCat } from "@/components/layout/PixelCat";
+import { PawCursor } from "@/components/layout/PawCursor";
+import { MingMing } from "@/components/mascot/MingMing";
 import { CircuitFilaments } from "@/components/background/CircuitFilaments";
 import { profile } from "@/data/profile";
 import { navItems } from "@/data/site";
@@ -48,7 +49,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <EasterEgg />
-        <PixelCat />
+        <MingMing />
+        <PawCursor />
       </body>
     </html>
   );
