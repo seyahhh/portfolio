@@ -45,71 +45,85 @@ Every commit contains a real change. There are no empty commits made just to fil
 2. `docs: add commit plan`
 3. `docs: add content inventory checklist` (Phase 1 kickoff)
 
-## Phase 1: Content inventory (Days 2–4)
+## Day 2 (requested changes, done early)
 
-Day 2
+Pulled forward from Phase 2 at Freesia's request:
+
+- `style: replace arrow cursor with cat paw cursors`
+- `feat: invert paw cursor while clicking`
+- `feat: add MingMing mascot with mood reactions`
+- `refactor: replace cursor-following cat with stationary MingMing`
+- `style(home): make hero wordmark consistent`
+- `docs: add setup guide and update plan`
+
+The day numbers below already include this shift. Commits 19 and 20
+(MingMing component, sticker cursors) become refinements of today's work.
+
+## Phase 1: Content inventory (Days 3–5)
+
+Day 3
 4. `content: update profile with graduation date, availability, and status`
 5. `content: add contact details and links`
 6. `content: update CheckMuna roles, team credits, and status`
 7. `content: add Untold Diaries with live link and layout role`
 
-Day 3
+Day 4
 8. `content: add upcoming HR Data Analyst internship`
 9. `content: list eight organization roles as separate entries`
 10. `content: add coming-soon AI/ML and data analyst project cards`
 11. `content: group basic Cisco badges under More badges`
 
-Day 4
+Day 5
 12. `content: add skills with self-rated 1–5 levels`
 13. `content: add services and email inquiry templates`
 14. `assets: add pixel portraits with transparent backgrounds`
 15. `assets: add project screenshots`
 
-## Phase 2: Design direction (Days 5–6)
+## Phase 2: Design direction (Days 6–7)
 
-Day 5
+Day 6
 16. `docs: add style sheet (colors, type, spacing, stickers)`
 17. `style: update design tokens for dark and lavender themes`
 18. `docs: add MingMing character sheet and mood map`
 
-Day 6
+Day 7
 19. `feat: add MingMing sticker component with mood states`
 20. `style: add sticker-style cursors`
 21. `docs: add Home hero mockup`
 
-## Phase 3: Site map and wireframes (Days 7–8)
+## Phase 3: Site map and wireframes (Days 8–9)
 
-Day 7
+Day 8
 22. `docs: add site map and navigation labels`
 23. `docs: add wireframes for Home, Projects, and case study`
 24. `docs: add wireframes for About, Experience, and Credentials`
 
-Day 8
+Day 9
 25. `docs: add wireframes for Skills, Services, and Creative`
 26. `docs: add wireframes for Contact, 404, and mobile layouts`
 
-## Phase 4: Foundation (Days 9–10)
+## Phase 4: Foundation (Days 10–11)
 
-Day 9
+Day 10
 27. `refactor: split single page into app routes`
 28. `feat: add multi-page navigation with mobile menu`
 29. `feat: add dark and lavender page shells`
 
-Day 10
+Day 11
 30. `feat: add footer with links and effect toggles`
 31. `chore: add Vercel Web Analytics`
 32. `feat: add cat-themed 404 page shell`
 
-## Phase 5: Pages (Days 11–25)
+## Phase 5: Pages (Days 12–26)
 
-Home (Days 11–12)
+Home (Days 12–13)
 33. `feat(home): add hero layout with name and title`
 34. `feat(home): add purple portal with pixel portrait`
 35. `feat(home): add availability, status, and certification chip`
 36. `feat(home): add View Projects, Hire Me, and Request Resume buttons`
 37. `feat(home): add featured project and highlights`
 
-Projects (Days 13–15)
+Projects (Days 14–16)
 38. `feat(projects): add banner card component`
 39. `assets: add original pixel night banners per category`
 40. `feat(projects): add gallery with filters, search, and Data Analysis category`
@@ -119,42 +133,42 @@ Projects (Days 13–15)
 44. `content(projects): write CommuniKasyon case study`
 45. `content(projects): write Brain Burst and Untold Diaries case studies`
 
-About (Day 16)
+About (Day 17)
 46. `feat(about): add playful intro and real photo`
 47. `feat(about): add education and quick facts`
 48. `feat(about): add career direction and org highlights`
 
-Experience (Day 17)
+Experience (Day 18)
 49. `feat(experience): add timeline component`
 50. `content(experience): add education, internship, and VA entries`
 51. `content(experience): add organization and leadership entries`
 
-Credentials (Days 18–19)
+Credentials (Days 19–20)
 52. `refactor(credentials): move badge sheet to its own page`
 53. `style(credentials): apply final design from Phase 2`
 54. `feat(credentials): add collapsible More badges group`
 55. `fix(credentials): polish details dialog and verify links`
 
-Skills (Day 20)
+Skills (Day 21)
 56. `feat(skills): add 1–5 skill meter component`
 57. `feat(skills): add skill groups with source labels`
 58. `content(skills): label badge-derived skills`
 
-Services (Days 21–22)
+Services (Days 22–23)
 59. `feat(services): add service cards`
 60. `feat(services): add copyable email inquiry templates`
 61. `feat(services): add Open in email and booking link`
 
-Creative, Contact, Notes (Days 23–24)
+Creative, Contact, Notes (Days 24–25)
 62. `feat(creative): add coming-soon page with MingMing`
 63. `feat(contact): add contact page with copy-email button`
 64. `feat(contact): add Request Resume email template`
 65. `feat(notes): add hidden notes page`
 
-404 (Day 25)
+404 (Day 26)
 66. `feat(404): add chaotic MingMing scene`
 
-## Phase 6: Site-wide extras (Days 26–28)
+## Phase 6: Site-wide extras (Days 27–29)
 
 67. `feat: add MingMing mood engine (click, double click, idle, scroll)`
 68. `feat: add first-visit loading screen`
@@ -162,14 +176,14 @@ Creative, Contact, Notes (Days 23–24)
 70. `feat: add page titles, descriptions, and share image`
 71. `assets: add favicon and app icons`
 
-## Phase 7: QA (Days 29–30)
+## Phase 7: QA (Days 30–31)
 
 72. `fix: issues from responsive testing`
 73. `fix: accessibility issues (keyboard, labels, contrast)`
 74. `perf: optimize images and loading`
 75. `content: corrections from final facts check`
 
-## Phase 8–9: Launch and handover (Day 31)
+## Phase 8–9: Launch and handover (Day 32)
 
 76. `docs: update README with editing guide`
 77. `chore: release v1.0.0`
