@@ -14,6 +14,9 @@ export const profile = {
   pronounsOrTagline: "",
   location: "San Pablo City, Laguna, Philippines",
 
+  /** One-line title under the name (approved in the Site Brief). */
+  title: "Intelligent Systems Student Building Apps, AI, and Visuals",
+
   headline: "Building ideas into meaningful digital experiences.",
   subheadline: "Technology, creativity, and problem-solving — all in one place.",
   intro:

@@ -23,30 +23,25 @@ export function Hero() {
       <div className="halftone halftone-fade absolute inset-x-0 top-40 -z-10 h-[620px] text-cobalt/35" />
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        {/* ── Editorial wordmark block ───────────────────────────── */}
-        <div className="relative">
-          <RegMark className="absolute -left-2 -top-3 hidden h-4 w-4 text-emerald-400/70 sm:block" />
-          <RegMark className="absolute left-[38%] -top-3 hidden h-4 w-4 text-rose-400/60 sm:block" />
+        {/* ── Wordmark block ──────────────────────────────────────
+            One font (pixel), weight contrast only, one yellow block,
+            registration marks pinned to the block's corners. */}
+        <div className="relative max-w-full">
+          <div className="relative inline-block max-w-full bg-volt text-ink">
+            <RegMark className="absolute -left-2 -top-2 hidden h-4 w-4 text-lavender/70 sm:block" />
+            <RegMark className="absolute -right-2 -top-2 hidden h-4 w-4 text-lavender/70 sm:block" />
 
-          <div className="relative inline-block max-w-full bg-volt px-3 pt-2 pb-1 text-ink sm:px-5">
-            <p className="whitespace-nowrap leading-none" aria-hidden="true">
-              <span className="font-pixel text-[11.5vw] font-bold tracking-tighter sm:text-[min(9.5vw,7.5rem)]">
-                {first}
-              </span>
-              <span className="ml-2 font-mono text-[8.5vw] font-extralight italic tracking-tight sm:text-[min(7vw,5.5rem)]">
-                {rest.join(" ").split(" ")[0] ?? ""}.
-              </span>
+            <p
+              className="flex flex-wrap items-baseline gap-x-[0.35em] px-4 pt-3 pb-2 font-pixel uppercase leading-[0.9] tracking-tight text-[13vw] sm:px-6 sm:text-[min(8vw,6.5rem)]"
+              aria-hidden="true"
+            >
+              <span className="font-bold">{first}</span>
+              <span className="font-normal">{rest[0] ?? ""}.</span>
             </p>
-          </div>
-          <div className="flex flex-wrap items-start gap-3">
-            <span className="bg-volt px-3 py-1 font-pixel text-2xl text-ink sm:text-3xl" aria-hidden="true">
-              <b>{String(year).slice(0, 2)}</b>
-              <span className="font-mono font-light">{String(year).slice(2)}</span>
-            </span>
-            <p className="mt-1 max-w-xs font-mono text-xs italic leading-snug text-ink sm:text-sm">
-              <span className="bg-volt px-1 box-decoration-clone">
-                Selected work in <b>AI, apps, design &amp; photography</b>
-              </span>
+
+            <p className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t-[3px] border-ink px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] sm:px-6 sm:text-sm">
+              <span>{profile.title}</span>
+              <span className="font-pixel tracking-normal">{year}</span>
             </p>
           </div>
         </div>
