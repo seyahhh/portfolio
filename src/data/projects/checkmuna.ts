@@ -6,7 +6,10 @@ export const checkmuna: Project = {
   summary:
     "A lightweight multimodal vision system that screens food supplement packaging for FDA compliance, on an Android phone, offline.",
   categories: ["Academic", "AI / Machine Learning", "Applications"],
-  status: "In Progress",
+  status: "Completed",
+  role: "Project lead · Mobile UI/UX design · Flutter development · Dataset collection and annotation · Model training and evaluation · Web dashboard · Research writing",
+  team: ["Freesia Mae Masakayan", "Ricci Zasha S. Gandia", "Mhartin Jhamal E. Tolentino"],
+  adviser: "Reymar V. Manaloto",
   context: "Undergraduate thesis · LSPU-SPCC · BSCS Intelligent Systems",
   year: "2026",
   featured: true,
@@ -21,7 +24,7 @@ export const checkmuna: Project = {
     "Web dashboard",
   ],
   overview:
-    "CheckMuna (\"Check first\") is my undergraduate thesis: “CheckMuna: A Lightweight Multimodal Vision System for Over-the-Counter Food Supplement Compliance Classification.” A pharmacy worker, inspector, or consumer points a phone at a food supplement package and gets one of three standardized results: Compliant, Non-Compliant, or Warning, based on FDA advisories, the printed label, and the physical condition of the packaging.",
+    "CheckMuna (\"Check first\") is our undergraduate thesis, built by a team of three: “CheckMuna: A Lightweight Multimodal Vision System for Over-the-Counter Food Supplement Compliance Classification.” A pharmacy worker, inspector, or consumer points a phone at a food supplement package and gets one of three standardized results: Compliant, Non-Compliant, or Warning, based on FDA advisories, the printed label, and the physical condition of the packaging.",
   problem:
     "Checking a food supplement against Philippine FDA advisories and inspecting its label and packaging by hand is slow and easy to get wrong, especially at a busy pharmacy counter. Existing tools look up registration records, but they don't look at the actual package in front of you.",
   solution:
@@ -81,9 +84,8 @@ export const checkmuna: Project = {
     "Moving remaining server-side steps on-device to strengthen offline use",
   ],
   todo: [
-    "Your specific role(s) on the team",
-    "Screenshots of the app and dashboard (put them in /public/images/projects/checkmuna/)",
-    "Repository and dashboard links, if public",
-    "Confirm status (journal manuscript stage → still 'In Progress'?)",
+    "Screenshots of the app screens, no real product data (put them in /public/images/projects/checkmuna/)",
+    "Repository, APK and dashboard links, or mark them private",
+    "No accuracy numbers until the journal paper is published",
   ],
 };
