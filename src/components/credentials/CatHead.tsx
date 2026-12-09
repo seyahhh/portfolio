@@ -52,13 +52,13 @@ export function CatHead({
   return (
     <svg
       viewBox="-10 0 120 92"
-      className={cn("cat-svg overflow-visible", className)}
+      className={cn("cat-svg cat-sticker overflow-visible", className)}
       style={style}
       data-cat-eyes={track ? "" : undefined}
       aria-hidden="true"
     >
       {whiskers && (
-        <g stroke={INK} strokeWidth="1.3" strokeLinecap="round" fill="none" className="cat-whiskers">
+        <g stroke="#c9b8ff" strokeWidth="1.3" strokeLinecap="round" fill="none" className="cat-whiskers" opacity="0.75">
           <path d="M16 63 Q4 59 -8 58 M15 68 Q3 68 -9 70 M17 73 Q6 77 -4 82" />
           <path d="M84 63 Q96 59 108 58 M85 68 Q97 68 109 70 M83 73 Q94 77 104 82" />
         </g>
@@ -70,10 +70,10 @@ export function CatHead({
         <g stroke="#fff" strokeWidth="2.6" strokeLinecap="round" fill="none">
           <path d="M26 56 Q35 62 44 56" />
           <path d="M56 56 Q65 62 74 56" />
-          <text x="86" y="20" fill={INK} stroke="none" fontSize="13" fontFamily="Silkscreen, monospace">
+          <text x="86" y="20" fill="#c9b8ff" stroke="none" fontSize="13" fontFamily="Silkscreen, monospace">
             z
           </text>
-          <text x="96" y="8" fill={INK} stroke="none" fontSize="9" fontFamily="Silkscreen, monospace">
+          <text x="96" y="8" fill="#c9b8ff" stroke="none" fontSize="9" fontFamily="Silkscreen, monospace">
             z
           </text>
         </g>
@@ -121,7 +121,7 @@ export function RingStar({ className, rings = 3 }: { className?: string; rings?:
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
       {Array.from({ length: rings }, (_, i) => {
         const r = 48 - i * (40 / rings);
-        return <polygon key={i} points={star(r)} fill={i % 2 === 0 ? INK : "#fff"} />;
+        return <polygon key={i} points={star(r)} fill={i % 2 === 0 ? "#c9b8ff" : INK} />;
       })}
     </svg>
   );

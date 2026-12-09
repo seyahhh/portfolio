@@ -125,10 +125,10 @@ export function CredentialsSheet() {
 
   return (
     <div ref={sheetRef} className="relative">
-      <div className="pixel-corners relative overflow-hidden bg-[#d7dbff] px-5 py-8 text-[#0b0910] sm:px-10 sm:py-12">
+      <div className="pixel-corners relative overflow-hidden border border-lavender/20 bg-[#17131f] px-5 py-8 text-paper sm:px-10 sm:py-12">
         {/* decorative stickers */}
         <RingStar className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rotate-12 opacity-90" rings={4} />
-        <SolidStar className="pointer-events-none absolute bottom-10 left-4 h-8 w-8 -rotate-12 text-[#0b0910]" />
+        <SolidStar className="pointer-events-none absolute bottom-10 left-4 h-8 w-8 -rotate-12 text-lavender/40" />
         <RingStar className="pointer-events-none absolute bottom-24 right-8 hidden h-14 w-14 -rotate-6 sm:block" rings={3} />
 
         {/* counters */}
@@ -149,7 +149,7 @@ export function CredentialsSheet() {
             href={credlyProfileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-auto inline-flex items-center gap-1.5 self-center border-2 border-[#0b0910] px-3 py-1.5 hover:bg-[#0b0910] hover:text-[#d7dbff]"
+            className="ml-auto inline-flex items-center gap-1.5 self-center border-2 border-lavender/60 px-3 py-1.5 text-lavender hover:bg-lavender hover:text-ink"
           >
             All on Credly <ExternalLink size={12} />
           </a>
@@ -168,8 +168,8 @@ export function CredentialsSheet() {
                     aria-pressed={active}
                     onClick={() => setFilter(f)}
                     className={cn(
-                      "inline-flex items-center gap-2 rounded-full border-2 border-[#0b0910] px-3 py-1.5 font-pixel text-[10px] uppercase transition-colors",
-                      active ? "bg-[#0b0910] text-[#d7dbff]" : "bg-white/40 hover:bg-white/80",
+                      "inline-flex items-center gap-2 rounded-full border-2 px-3 py-1.5 font-pixel text-[10px] uppercase transition-colors",
+                      active ? "border-lavender bg-lavender text-ink" : "border-lavender/35 text-paper hover:bg-lavender/10",
                     )}
                   >
                     <SolidStar className="h-3 w-3" filled={active} />
@@ -195,14 +195,14 @@ export function CredentialsSheet() {
             onFocus={() => setHovered(featured.id)}
             onBlur={() => setHovered(null)}
             className={cn(
-              "cat-card group relative mt-10 grid w-full items-center gap-6 rounded-3xl border-[3px] border-[#0b0910] bg-white p-5 text-left shadow-[6px_6px_0_0_#0b0910] transition-all sm:grid-cols-[auto_auto_1fr] sm:p-7",
+              "cat-card group relative mt-10 grid w-full items-center gap-6 rounded-3xl border-2 border-lavender/50 bg-[#211b30] p-5 text-left shadow-[6px_6px_0_0_var(--color-violet-deep)] transition-all sm:grid-cols-[auto_auto_1fr] sm:p-7",
               !matches(featured) && "opacity-40",
             )}
             aria-label={`${featured.name}, ${featured.issuer}. Proctored certification. View details`}
           >
             <span className="absolute -right-3 -top-5 flex rotate-12 items-center">
               <RingStar className="h-20 w-20" rings={4} />
-              <span className="absolute inset-0 grid place-items-center pt-1.5 font-pixel text-[8px] font-bold text-[#0b0910]">CERT</span>
+              <span className="absolute inset-0 grid place-items-center pt-1.5 font-pixel text-[8px] font-bold text-lavender">CERT</span>
             </span>
             <CatHead
               className="mx-auto w-28 sm:w-32"
@@ -212,14 +212,14 @@ export function CredentialsSheet() {
             />
             <BadgeImage c={featured} size={112} className="mx-auto" />
             <span className="block">
-              <span className="font-pixel text-[10px] uppercase tracking-wider text-[#5b2fd1]">★ Proctored certification</span>
+              <span className="font-pixel text-[10px] uppercase tracking-wider text-lavender">★ Proctored certification</span>
               <span className="mt-2 block text-xl font-bold leading-tight sm:text-2xl">{featured.name}</span>
               <span className="mt-1 block text-sm">{featured.issuer}</span>
               <span className="mt-3 block font-mono text-xs">
                 Issued {monthYear(featured.issued)}
                 {featured.expires && ` · Valid until ${monthYear(featured.expires)}`}
               </span>
-              {featured.note && <span className="mt-1 block font-mono text-xs opacity-70">{featured.note}</span>}
+              {featured.note && <span className="mt-1 block font-mono text-xs text-mute">{featured.note}</span>}
             </span>
           </button>
         )}
@@ -240,7 +240,7 @@ export function CredentialsSheet() {
                   onBlur={() => setHovered(null)}
                   aria-label={`${c.name}, ${c.issuer}, ${monthYear(c.issued)}. View details`}
                   className={cn(
-                    "cat-card group flex w-full flex-col items-center rounded-2xl p-2 text-center transition-all duration-300 focus-visible:outline-[#5b2fd1]",
+                    "cat-card group flex w-full flex-col items-center rounded-2xl p-2 text-center transition-all duration-300 focus-visible:outline-lavender",
                     !awake && "scale-95 opacity-35",
                   )}
                 >
@@ -263,7 +263,7 @@ export function CredentialsSheet() {
                     />
                   </span>
                   <span className="mt-2 block text-[13px] font-semibold leading-snug">{c.name}</span>
-                  <span className="mt-1 block font-mono text-[11px] opacity-70">
+                  <span className="mt-1 block font-mono text-[11px] text-mute">
                     {c.issuer.split(",")[0]} · {new Date(c.issued).getFullYear()}
                   </span>
                 </button>
@@ -282,7 +282,7 @@ export function CredentialsSheet() {
         ref={dialogRef}
         onClose={() => setOpen(null)}
         onClick={(e) => e.target === dialogRef.current && setOpen(null)}
-        className="m-auto w-[min(92vw,640px)] rounded-3xl border-[3px] border-[#0b0910] bg-[#d7dbff] p-0 text-[#0b0910] shadow-[8px_8px_0_0_var(--color-violet)] backdrop:bg-[#09070d]/75 backdrop:backdrop-blur-sm"
+        className="m-auto w-[min(92vw,640px)] rounded-3xl border-2 border-lavender/50 bg-[#17131f] p-0 text-paper shadow-[8px_8px_0_0_var(--color-violet-deep)] backdrop:bg-[#09070d]/75 backdrop:backdrop-blur-sm"
         aria-labelledby="cred-title"
       >
         {open && (
@@ -291,7 +291,7 @@ export function CredentialsSheet() {
               type="button"
               onClick={() => setOpen(null)}
               aria-label="Close"
-              className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border-2 border-[#0b0910] bg-white hover:bg-[#0b0910] hover:text-white"
+              className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border-2 border-lavender/50 text-paper hover:bg-lavender hover:text-ink"
             >
               <X size={16} />
             </button>
@@ -302,7 +302,7 @@ export function CredentialsSheet() {
               <BadgeImage c={open} size={96} />
             </div>
 
-            <p className="mt-6 font-pixel text-[10px] uppercase tracking-wider text-[#5b2fd1]">
+            <p className="mt-6 font-pixel text-[10px] uppercase tracking-wider text-lavender">
               {open.field}
               {open.kind && ` · ${open.kind === "Certification" ? "Proctored certification" : open.kind}`}
               {open.level && ` · ${open.level}`}
@@ -310,18 +310,18 @@ export function CredentialsSheet() {
             <h3 id="cred-title" className="mt-2 text-2xl font-bold leading-tight">
               {open.name}
             </h3>
-            <p className="mt-1">{open.issuer}</p>
+            <p className="mt-1 text-mute">{open.issuer}</p>
             <p className="mt-3 font-mono text-sm">
               Issued {monthYear(open.issued)}
               {open.expires ? ` · Valid until ${monthYear(open.expires)}` : " · Does not expire"}
             </p>
             <p className="mt-4 leading-relaxed">{open.summary}</p>
-            {open.note && <p className="mt-2 text-sm opacity-75">{open.note}</p>}
+            {open.note && <p className="mt-2 text-sm text-mute">{open.note}</p>}
 
             {open.skills.length > 0 && (
               <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Skills covered">
                 {open.skills.map((s) => (
-                  <li key={s} className="rounded-full border-2 border-[#0b0910] bg-white px-2.5 py-0.5 text-xs">
+                  <li key={s} className="rounded-full border border-lavender/40 bg-lavender/10 px-2.5 py-0.5 text-xs">
                     {s}
                   </li>
                 ))}
@@ -332,7 +332,7 @@ export function CredentialsSheet() {
               href={credlyBadgeUrl(open.id)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center gap-2 rounded-full border-2 border-[#0b0910] bg-[#0b0910] px-5 py-2.5 font-pixel text-[11px] uppercase text-[#d7dbff] hover:bg-[#5b2fd1]"
+              className="mt-7 inline-flex items-center gap-2 rounded-full border-2 border-lavender bg-lavender px-5 py-2.5 font-pixel text-[11px] uppercase text-ink hover:border-violet-bright hover:bg-violet-bright"
             >
               Verify on Credly <ExternalLink size={12} />
             </a>

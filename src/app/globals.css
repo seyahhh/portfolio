@@ -205,3 +205,9 @@
   30% { transform: rotate(-5deg); }
   65% { transform: rotate(4deg); }
 }
+
+/* Lavender sticker outline for black cats on dark surfaces (same as MingMing) */
+.cat-sticker {
+  filter: drop-shadow(1.5px 0 0 #c9b8ff) drop-shadow(-1.5px 0 0 #c9b8ff) drop-shadow(0 1.5px 0 #c9b8ff)
+    drop-shadow(0 -1.5px 0 #c9b8ff);
+}

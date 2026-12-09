@@ -21,18 +21,21 @@ this brief (see "Workflow" at the end).
 | About `/about` | Decided in design phase | Playful first-person story |
 | Projects `/projects` + `/projects/[slug]` | Dark | Filters and search, case studies |
 | Experience `/experience` | Dark | Timeline |
-| Credentials `/credentials` | Lavender | Cat badges |
+| Credentials `/credentials` | Dark sticker | Cat badges |
 | Skills `/skills` | Dark | 1–5 self-rated meters |
-| Services `/services` | Lavender | 5 services, email inquiry templates |
-| Creative `/creative` | Lavender | "Coming soon" with MingMing |
-| Contact `/contact` | Lavender | Email, links, booking |
+| Services `/services` | Dark sticker | 5 services, email inquiry templates |
+| Creative `/creative` | Dark sticker | "Coming soon" with MingMing |
+| Contact `/contact` | Dark sticker | Email, links, booking |
 | Notes `/notes` | – | Built, hidden until the first post |
-| 404 | Lavender | Chaotic MingMing |
+| 404 | Dark sticker | Chaotic MingMing |
 
 ## 3. Look and feel
 
-- Mix: dark pixel base for tech pages; lavender cat-sticker panels for friendly pages;
+- Mix: dark pixel base for tech pages; dark "sticker" panels for friendly pages;
   yellow used sparingly. Dark only (no light mode). English only.
+- Sticker panels (updated Dec 10, 2026): no large light-lavender areas, which were too bright.
+  Friendly pages use a dark violet-tinted surface (#17131f) with lavender accents (outlines,
+  filters, buttons) and black cat stickers with a lavender outline, matching MingMing.
 - Card style: dark cards with original pixel-art night banners (riycreatess reference)
   for projects and other card sections. Banner art must be original.
 - Mascot: **MingMing**, a black sticker cat. Moods change with page state and interaction:
@@ -40,10 +43,21 @@ this brief (see "Workflow" at the end).
   grumpy (double click), chaotic gremlin (rapid clicks, 404), judgy (skipping key content).
   Reduced motion: expressions change, no movement. Lines never cover buttons or text.
 - Effects: circuit + filament background on dark pages only; MingMing in fixed spots;
-  sticker-style cursors; first-visit loading screen. No cursor-following cat, no page
+  sticker-style cursors; first-visit opening screen (below). No cursor-following cat, no page
   transitions. Visitors can switch effects off.
 - Images: pixel full body (Home hero, purple portal); pixel bust (profile card, share image);
   real photo (About); anime illustration (Creative, Contact).
+
+### Opening screen (first visit only; mix of boot, sticker and press start, mostly press start)
+
+1. Boot (~1 s): dark screen, terminal lines ("BOOTING FM.EXE…"), pixel progress bar.
+2. Monogram (~0.6 s): "FM" builds pixel by pixel, becomes a black sticker that slaps on with stars.
+3. Press start: "PRESS START" blinks; MingMing sleeps in front of FM and opens one eye when the cursor is near.
+4. Enter (~1 s): click, tap, Enter or Space; MingMing wakes, says "*yawn* …welcome!", the FM sticker peels away.
+5. No click after about 6 s: MingMing wakes up on his own ("fine, I'll open it myself.") and the site opens.
+
+Rules: Skip button always visible; Esc skips; reduced motion shows a still FM + MingMing with an
+"Enter" button; returning visitors skip it; the page loads underneath the whole time.
 
 ## 4. Content
 
@@ -127,7 +141,7 @@ no form. No phone number.
 
 ## 7. To decide in Phase 2 (design)
 
-- Credentials look: lavender cat sheet, dark banner cards, or a blend
+- Credentials look: dark sticker sheet (current), dark banner cards, or a blend
 - About page: dark or lavender
 - Original pixel banners per category; MingMing in them or not
 - MingMing final design, mood details, English lines
