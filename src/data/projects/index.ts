@@ -3,7 +3,7 @@ import { checkmuna } from "./checkmuna";
 import { communikasyon } from "./communikasyon";
 import { brainBurst } from "./brain-burst";
 import { untoldDiaries } from "./untold-diaries";
-import { lafvinRobotCar } from "./lafvin-robot-car";
+import { comingSoonProjects } from "./coming-soon";
 
 /**
  * PROJECTS — one file per project in this folder, listed here in display order.
@@ -16,7 +16,7 @@ import { lafvinRobotCar } from "./lafvin-robot-car";
  *  - `draft: true` hides a project in production until it's filled in.
  *  - `todo` lists what's missing; it shows only in `npm run dev`.
  */
-export const projects: Project[] = [checkmuna, communikasyon, brainBurst, untoldDiaries, lafvinRobotCar];
+export const projects: Project[] = [checkmuna, communikasyon, brainBurst, untoldDiaries, ...comingSoonProjects];
 
 /** Projects visible in the current build. Drafts show only in development. */
 export function getVisibleProjects(): Project[] {
