@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ExternalLink, X } from "lucide-react";
+import { ChevronDown, ExternalLink, X } from "lucide-react";
 import type { Credential, CredentialField } from "@/lib/types";
-import { CREDENTIAL_FIELDS, credlyBadgeUrl, credlyProfileUrl, sortedCredentials } from "@/data/credentials";
+import { CREDENTIAL_FIELDS, MORE_BADGE_IDS, credlyBadgeUrl, credlyProfileUrl, sortedCredentials } from "@/data/credentials";
 import { cn } from "@/lib/utils";
 import { CatHead, RingStar, SolidStar } from "./CatHead";
 
@@ -49,8 +49,11 @@ export function CredentialsSheet() {
   const all = useMemo(() => sortedCredentials(), []);
   const featured = all.find((c) => c.featured);
   const rest = all.filter((c) => !c.featured);
+  const main = rest.filter((c) => !MORE_BADGE_IDS.has(c.id));
+  const more = rest.filter((c) => MORE_BADGE_IDS.has(c.id));
 
   const [filter, setFilter] = useState<Filter>("All");
+  const [moreOpen, setMoreOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [open, setOpen] = useState<Credential | null>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -122,6 +125,56 @@ export function CredentialsSheet() {
   }, [open]);
 
   const filters: Filter[] = ["All", ...CREDENTIAL_FIELDS];
+  const showMore =
+    moreOpen || (filter !== "All" && !main.some(matches) && !(featured && matches(featured)) && more.some(matches));
+
+  /** One cat sticker in the grid. */
+  const renderCat = (c: Credential, i: number) => {
+    const awake = matches(c);
+    const isHover = hovered === c.id;
+    return (
+      <li key={c.id}>
+        <button
+          type="button"
+          onClick={() => setOpen(c)}
+          onMouseEnter={() => setHovered(c.id)}
+          onMouseLeave={() => setHovered(null)}
+          onFocus={() => setHovered(c.id)}
+          onBlur={() => setHovered(null)}
+          aria-label={`${c.name}, ${c.issuer}, ${monthYear(c.issued)}. View details`}
+          className={cn(
+            "cat-card group flex w-full flex-col items-center rounded-2xl p-2 text-center transition-all duration-300 focus-visible:outline-lavender",
+            !awake && "scale-95 opacity-35",
+          )}
+        >
+          <span className="relative block w-[112px] pt-9 sm:w-[124px]">
+            {/* the badge hides behind the head and pops up on hover */}
+            <span
+              className={cn(
+                "absolute left-1/2 top-[58px] z-0 -translate-x-1/2 transition-transform duration-300 ease-[cubic-bezier(.3,1.6,.5,1)]",
+                isHover && "-translate-y-[52px] rotate-[-6deg]",
+              )}
+            >
+              <BadgeImage c={c} size={56} />
+            </span>
+            <CatHead
+              className="cat-bob relative z-10 w-full"
+              track={awake && !isHover}
+              mode={!awake ? "sleep" : isHover ? "love" : "awake"}
+              blink={4 + ((i * 7) % 5)}
+              blinkDelay={(i * 0.9) % 4}
+            />
+          </span>
+          <span className="mt-2 block text-[13px] font-semibold leading-snug">{c.name}</span>
+          <span className="mt-1 block font-mono text-[11px] text-mute">
+            {c.issuer.split(",")[0]} · {new Date(c.issued).getFullYear()}
+          </span>
+        </button>
+      </li>
+    );
+};
+
+
 
   return (
     <div ref={sheetRef} className="relative">
@@ -226,51 +279,29 @@ export function CredentialsSheet() {
 
         {/* the cat sheet */}
         <ul className="relative mt-10 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 sm:gap-y-8 lg:grid-cols-5">
-          {rest.map((c, i) => {
-            const awake = matches(c);
-            const isHover = hovered === c.id;
-            return (
-              <li key={c.id}>
-                <button
-                  type="button"
-                  onClick={() => setOpen(c)}
-                  onMouseEnter={() => setHovered(c.id)}
-                  onMouseLeave={() => setHovered(null)}
-                  onFocus={() => setHovered(c.id)}
-                  onBlur={() => setHovered(null)}
-                  aria-label={`${c.name}, ${c.issuer}, ${monthYear(c.issued)}. View details`}
-                  className={cn(
-                    "cat-card group flex w-full flex-col items-center rounded-2xl p-2 text-center transition-all duration-300 focus-visible:outline-lavender",
-                    !awake && "scale-95 opacity-35",
-                  )}
-                >
-                  <span className="relative block w-[112px] pt-9 sm:w-[124px]">
-                    {/* the badge hides behind the head and pops up on hover */}
-                    <span
-                      className={cn(
-                        "absolute left-1/2 top-[58px] z-0 -translate-x-1/2 transition-transform duration-300 ease-[cubic-bezier(.3,1.6,.5,1)]",
-                        isHover && "-translate-y-[52px] rotate-[-6deg]",
-                      )}
-                    >
-                      <BadgeImage c={c} size={56} />
-                    </span>
-                    <CatHead
-                      className="cat-bob relative z-10 w-full"
-                      track={awake && !isHover}
-                      mode={!awake ? "sleep" : isHover ? "love" : "awake"}
-                      blink={4 + ((i * 7) % 5)}
-                      blinkDelay={(i * 0.9) % 4}
-                    />
-                  </span>
-                  <span className="mt-2 block text-[13px] font-semibold leading-snug">{c.name}</span>
-                  <span className="mt-1 block font-mono text-[11px] text-mute">
-                    {c.issuer.split(",")[0]} · {new Date(c.issued).getFullYear()}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
+          {main.map(renderCat)}
         </ul>
+
+        {/* basic badges, collapsed by default (opens by itself when a filter only matches these) */}
+        {more.length > 0 && (
+          <div className="relative mt-10 border-t border-lavender/15 pt-6">
+            <button
+              type="button"
+              aria-expanded={showMore}
+              aria-controls="more-badges"
+              onClick={() => setMoreOpen((o) => !o)}
+              className="mx-auto flex items-center gap-2 rounded-full border-2 border-lavender/35 px-4 py-2 font-pixel text-[10px] uppercase text-paper hover:bg-lavender/10"
+            >
+              {showMore ? "Hide" : "More badges"} ({more.length})
+              <ChevronDown size={14} className={cn("transition-transform", showMore && "rotate-180")} aria-hidden="true" />
+            </button>
+            {showMore && (
+              <ul id="more-badges" className="mt-8 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 sm:gap-y-8 lg:grid-cols-5">
+                {more.map((c, i) => renderCat(c, i + main.length))}
+              </ul>
+            )}
+          </div>
+        )}
 
         <p className="relative mt-10 text-center font-pixel text-[10px] uppercase opacity-60">
           Hover a cat to say hi · click for details and verification

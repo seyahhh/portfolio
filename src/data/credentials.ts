@@ -251,6 +251,18 @@ export const credentials: Credential[] = [
   },
 ];
 
+/**
+ * Basic badges kept in a collapsed "More badges" group so the stronger
+ * ones lead. Nothing is hidden for good: one click shows them.
+ */
+export const MORE_BADGE_IDS = new Set([
+  "37f5eac2-5e41-4c74-bb3a-1d5463883191", // Digital Safety and Security Awareness
+  "e8b5cfe7-eb88-418a-a40e-70a4cc09de41", // Create Digital Content, Communicate and Collaborate Online
+  "0e0417c8-8db2-47ff-bbbf-63931d030f9b", // Using Computer and Mobile Devices
+  "e3c7d063-59fd-4b96-b27a-a3ba0f5cefcc", // Digital Awareness
+  "70aa6cfc-9e7e-40ad-8292-0df7dbfcece9", // Operating Systems Basics
+]);
+
 export const CREDENTIAL_FIELDS: CredentialField[] = [
   "AI & Machine Learning",
   "Data & Cloud",
