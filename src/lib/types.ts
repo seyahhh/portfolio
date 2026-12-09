@@ -43,6 +43,10 @@ export interface Project {
   status: ProjectStatus;
   /** Your role(s) on the project, as you would state them. */
   role?: string;
+  /** Everyone credited on the project, your own name included. */
+  team?: string[];
+  /** Adviser or supervisor, for academic projects. */
+  adviser?: string;
   /** Short context line, e.g. "Undergraduate thesis · LSPU-SPCC". */
   context?: string;
   year?: string;

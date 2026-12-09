@@ -123,6 +123,23 @@ export default async function ProjectPage({ params }: Props) {
 
           {/* Sidebar */}
           <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
+            {((project.team && project.team.length > 0) || project.adviser) && (
+              <div>
+                <h2 className="font-pixel text-xs uppercase text-lavender">Team</h2>
+                {project.team && project.team.length > 0 && (
+                  <ul className="mt-4 space-y-1.5 text-sm text-paper/85">
+                    {project.team.map((name) => (
+                      <li key={name}>{name}</li>
+                    ))}
+                  </ul>
+                )}
+                {project.adviser && (
+                  <p className="mt-3 text-sm text-mute">
+                    Adviser: <span className="text-paper/85">{project.adviser}</span>
+                  </p>
+                )}
+              </div>
+            )}
             {project.technologies.length > 0 && (
               <div>
                 <h2 className="font-pixel text-xs uppercase text-lavender">Technologies</h2>
