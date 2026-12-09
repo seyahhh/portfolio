@@ -50,7 +50,7 @@ export function Hero() {
         <div className="mt-12 grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-lavender caret">
-              {profile.name} · CS student
+              {profile.availability}
             </p>
             <h1 id="hero-title" className="font-pixel text-4xl leading-[1.05] uppercase text-paper sm:text-6xl">
               Building ideas into <span className="text-violet text-glow">meaningful</span> digital experiences.

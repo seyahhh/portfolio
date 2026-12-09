@@ -11,7 +11,7 @@ export const timeline: TimelineEntry[] = [
     kind: "Education",
     title: "BS Computer Science — Intelligent Systems",
     organization: "Laguna State Polytechnic University – San Pablo City Campus",
-    period: "Currently 4th year · A.Y. 2026–2027",
+    period: "Currently 4th year · Expected graduation: 2027",
     description:
       "Coursework across software engineering, human-computer interaction, robotics, and perception and computer vision.",
     highlights: [

@@ -30,7 +30,7 @@ export const profile = {
   education: {
     degree: "BS Computer Science — Intelligent Systems",
     school: "Laguna State Polytechnic University – San Pablo City Campus",
-    detail: "4th year · A.Y. 2026–2027",
+    detail: "4th year · A.Y. 2026–2027 · Expected graduation: 2027",
   },
 
   interests: {
@@ -45,7 +45,12 @@ export const profile = {
   },
 
   /** Short line in the hero's dialog box. Update it whenever it changes. */
-  currentStatus: "Currently: turning my thesis into a journal paper.",
+  currentStatus: "Currently: finishing my BS Computer Science",
+
+  /** Shown in the Home hero: what you're open to right now. */
+  availability: "Open to: AI/ML and data roles · freelance projects",
+
+  expectedGraduation: "2027",
 
   careerDirection:
     "I'm looking for internships and early-career roles where I can build useful software, learn from experienced teams, and keep working across technology, design, and business.",
@@ -67,7 +72,7 @@ export const profile = {
 
   /** Shown as small stats in the About section. Keep them factual. */
   quickFacts: [
-    { label: "Year level", value: "4th year BSCS" },
+    { label: "Year level", value: "4th year · grad. 2027" },
     { label: "Track", value: "Intelligent Systems" },
     { label: "Based in", value: "San Pablo City, PH" },
     { label: "Languages", value: "English · Filipino" },
