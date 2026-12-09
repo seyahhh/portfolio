@@ -11,6 +11,8 @@ import { PixelHeart } from "@/components/ui/Pixel";
 export interface NavItem {
   id: string;
   label: string;
+  /** Set for items that have their own page, e.g. "/about". */
+  page?: string;
 }
 
 /** Nav items are passed from the server so hidden sections (e.g. Notes) drop out. */
@@ -31,7 +33,10 @@ export function Navbar({ items }: { items: NavItem[] }) {
   // Highlight the section currently in view (home page only).
   useEffect(() => {
     if (!onHome) return;
-    const els = items.map((i) => document.getElementById(i.id)).filter(Boolean) as HTMLElement[];
+    const els = items
+      .filter((i) => !i.page)
+      .map((i) => document.getElementById(i.id))
+      .filter(Boolean) as HTMLElement[];
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
@@ -54,7 +59,8 @@ export function Navbar({ items }: { items: NavItem[] }) {
     };
   }, [open]);
 
-  const href = (id: string) => (onHome ? `#${id}` : `/#${id}`);
+  const href = (item: NavItem) => item.page ?? (onHome ? `#${item.id}` : `/#${item.id}`);
+  const isActive = (item: NavItem) => (item.page ? pathname === item.page : onHome && active === item.id);
 
   return (
     <header
@@ -75,11 +81,11 @@ export function Navbar({ items }: { items: NavItem[] }) {
           {items.map((item) => (
             <li key={item.id}>
               <a
-                href={href(item.id)}
-                aria-current={active === item.id ? "location" : undefined}
+                href={href(item)}
+                aria-current={isActive(item) ? (item.page ? "page" : "location") : undefined}
                 className={cn(
                   "px-3 py-2 font-pixel text-[11px] uppercase tracking-wider transition-colors",
-                  active === item.id ? "text-violet-bright" : "text-mute hover:text-lavender",
+                  isActive(item) ? "text-violet-bright" : "text-mute hover:text-lavender",
                 )}
               >
                 {item.label}
@@ -121,7 +127,7 @@ export function Navbar({ items }: { items: NavItem[] }) {
             {items.map((item) => (
               <li key={item.id}>
                 <a
-                  href={href(item.id)}
+                  href={href(item)}
                   onClick={() => setOpen(false)}
                   className="flex items-center gap-3 py-3 font-pixel text-lg uppercase text-paper hover:text-violet-bright"
                 >

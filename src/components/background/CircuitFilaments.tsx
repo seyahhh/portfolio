@@ -21,8 +21,9 @@ import { useEffect, useRef, useState } from "react";
  * fibers (from the fiber you clicked, or from the source).
  *
  * Respects prefers-reduced-motion (one still frame), pauses in background
- * tabs, drops quality automatically on slow devices, and fades the HUD and
- * filaments as you scroll past the hero so content stays readable.
+ * tabs, and drops quality automatically on slow devices. The circuit field,
+ * signals and reticle stay visible on every page; the filaments and HUD text
+ * belong to the Home hero and calm down as you scroll past it.
  * Visitors can switch it off with "FX: off" in the footer.
  *
  * Tweak the look with FX_DEFAULTS below, or pass props to override.
@@ -760,6 +761,7 @@ function startEngine(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, b
 
   /** Softly erases the effect behind the hero text so it stays readable. */
   function drawShield(k: number) {
+    if (window.location.pathname !== "/") return; // other pages have no hero text to protect
     const a = S.shield * k;
     if (a < 0.02) return;
     ctx.globalCompositeOperation = "destination-out";
@@ -826,8 +828,10 @@ function startEngine(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, b
     }
   }
 
-  function drawHUD(k: number, introT: number) {
-    if (k < 0.02) return;
+  function drawHUD(heroK: number, introT: number) {
+    // Points, rays and the reticle stay on every page; text labels only near the top of Home.
+    const k = Math.max(heroK, 0.6);
+    const showText = heroK > 0.4 && window.location.pathname === "/";
     const visible = points.filter((p) => introT > p.lockAt);
     const lab = mix(SIG, WHITE, 0.45);
 
@@ -844,7 +848,7 @@ function startEngine(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, b
     }
 
     // sector boxes
-    if (S.labels > 0) {
+    if (S.labels > 0 && showText) {
       ctx.setLineDash([3, 4]);
       ctx.font = '9px "Silkscreen", monospace';
       for (const cl of [0, 1]) {
@@ -873,7 +877,7 @@ function startEngine(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, b
       ctx.strokeRect(Math.round(p.x - bs) + 0.5, Math.round(p.y - bs) + 0.5, Math.round(bs * 2), Math.round(bs * 2));
       ctx.fillStyle = rgba(col, 0.8 * k);
       ctx.fillRect(Math.round(p.x) - 1, Math.round(p.y) - 1, 2, 2);
-      if (i < S.labels) {
+      if (i < S.labels && showText) {
         ctx.fillStyle = rgba(lab, 0.5 * k * lockP);
         const txt = `${(p.x / w).toFixed(3)} ${(p.y / h).toFixed(3)}`;
         const right = p.x < w - 90;
@@ -916,7 +920,7 @@ function startEngine(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, b
     ctx.stroke();
 
     // status line
-    if (S.labels > 0) {
+    if (S.labels > 0 && showText) {
       ctx.font = '10px "Silkscreen", monospace';
       ctx.fillStyle = rgba(lab, 0.6 * k);
       ctx.fillText(`● TRACKING ${visible.length}  ${target.lock > 0.8 ? "LOCKED" : "SCANNING"}`, 18, 88);
@@ -963,7 +967,8 @@ function startEngine(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, b
       drawLayer(scanning ? scanR : Infinity);
       layerDirty = false;
     }
-    const cellK = 0.55 + 0.45 * k;
+    // The circuit stays visible everywhere; it is only slightly calmer below the hero.
+    const cellK = 0.8 + 0.2 * k;
     ctx.globalAlpha = cellK;
     ctx.drawImage(layer, 0, 0, w, h);
     ctx.globalAlpha = 1;
@@ -981,7 +986,9 @@ function startEngine(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, b
     for (const t of twinkles) bar(t.c, t.r, SIG, Math.sin((Math.PI * t.life) / t.max) * 0.9 * cellK);
     drawSignals(cellK);
 
-    const I = S.intensity * (0.35 + 0.65 * k) * (1 + 0.35 * boost * S.hoverBoost) * clamp(introT / 1.2, 0, 1);
+    // Filaments are the Home hero's centerpiece; on other pages they stay faint behind the text.
+    const heroGlow = window.location.pathname === "/" ? 0.35 + 0.65 * k : 0.28;
+    const I = S.intensity * heroGlow * (1 + 0.35 * boost * S.hoverBoost) * clamp(introT / 1.2, 0, 1);
     drawFibers(I);
     drawPulses(I, live);
     drawStrokes(I, dt);

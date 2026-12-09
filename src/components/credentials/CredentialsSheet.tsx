@@ -178,7 +178,7 @@ export function CredentialsSheet() {
 
   return (
     <div ref={sheetRef} className="relative">
-      <div className="pixel-corners relative overflow-hidden border border-lavender/20 bg-[#17131f] px-5 py-8 text-paper sm:px-10 sm:py-12">
+      <div className="pixel-corners relative overflow-hidden border border-lavender/20 bg-[#17131f]/85 px-5 py-8 text-paper sm:px-10 sm:py-12">
         {/* decorative stickers */}
         <RingStar className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rotate-12 opacity-90" rings={4} />
         <SolidStar className="pointer-events-none absolute bottom-10 left-4 h-8 w-8 -rotate-12 text-lavender/40" />

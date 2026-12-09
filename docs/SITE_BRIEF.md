@@ -18,7 +18,7 @@ this brief (see "Workflow" at the end).
 | Page | Look | Notes |
 |---|---|---|
 | Home `/` | Dark | Hero, featured project, highlights |
-| About `/about` | Decided in design phase | Playful first-person story |
+| About `/about` | Dark | Playful first-person story (built Dec 10, 2026) |
 | Projects `/projects` + `/projects/[slug]` | Dark | Filters and search, case studies |
 | Experience `/experience` | Dark | Timeline |
 | Credentials `/credentials` | Dark sticker | Cat badges |
@@ -42,7 +42,9 @@ this brief (see "Workflow" at the end).
   sleepy (loading, idle), curious guide (near buttons, end of page), playful (single click),
   grumpy (double click), chaotic gremlin (rapid clicks, 404), judgy (skipping key content).
   Reduced motion: expressions change, no movement. Lines never cover buttons or text.
-- Effects: circuit + filament background on dark pages only; MingMing in fixed spots;
+- Effects (updated Dec 10, 2026): circuit + filament background on every page. Home keeps the
+  full hero glow and the HUD text; other pages show the circuit field and fainter filaments
+  behind the content. MingMing in fixed spots;
   sticker-style cursors; first-visit opening screen (below). No cursor-following cat, no page
   transitions. Visitors can switch effects off.
 - Images: pixel full body (Home hero, purple portal); pixel bust (profile card, share image);
@@ -128,9 +130,9 @@ no form. No phone number.
 
 ## 6. Still needed (Phase 1)
 
-1. Real photo for About
-2. Expected graduation month and year
-3. Home availability line and current status wording
+1. Real photo for About (the page shows the pixel bust until it arrives)
+2. ~~Expected graduation~~ done: 2027
+3. ~~Home availability line and current status~~ done
 4. Screenshots and repo/demo links: CheckMuna, CommuniKasyon, Brain Burst
 5. Brain Burst details (how it works, year); year/course for CommuniKasyon and Untold Diaries
 6. 1–5 rating for every skill
@@ -142,7 +144,7 @@ no form. No phone number.
 ## 7. To decide in Phase 2 (design)
 
 - Credentials look: dark sticker sheet (current), dark banner cards, or a blend
-- About page: dark or lavender
+- ~~About page: dark or lavender~~ decided: dark
 - Original pixel banners per category; MingMing in them or not
 - MingMing final design, mood details, English lines
 - Sticker-style cursors and loading screen
@@ -163,3 +165,15 @@ Every phase ends with an approval gate.
 7. Full QA (build, links, responsive, accessibility, reduced motion, facts check)
 8. Launch on Vercel
 9. Handover guide
+
+## About page (built Dec 10, 2026)
+
+Built ahead of the page order because the content was ready.
+- Sections: profile card (photo or pixel bust, school, links), intro with quick facts,
+  "What I'm into" (3 focus cards), highlights, "Where I'm headed", next steps
+  (see projects, request resume, say hi).
+- MingMing says "she's cool, I approve." when the page opens.
+- Home keeps a short About teaser with a "More about me" button; the nav About link opens /about.
+- Copy lives in `src/data/about.ts`. To add the real photo, put it in `public/images/` and set
+  `about.photo.src`.
+

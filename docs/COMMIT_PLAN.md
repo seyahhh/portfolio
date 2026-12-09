@@ -76,7 +76,7 @@ Day 4
 Day 5
 12. `content: add skills with self-rated 1–5 levels`
 13. `content: add services and email inquiry templates`
-14. `assets: add pixel portraits with transparent backgrounds`
+14. ~~`assets: add pixel portraits with transparent backgrounds`~~ done in the About page batch
 15. `assets: add project screenshots`
 
 ## Phase 2: Design direction (Days 6–7)
@@ -133,10 +133,11 @@ Projects (Days 14–16)
 44. `content(projects): write CommuniKasyon case study`
 45. `content(projects): write Brain Burst and Untold Diaries case studies`
 
-About (Day 17)
-46. `feat(about): add playful intro and real photo`
-47. `feat(about): add education and quick facts`
-48. `feat(about): add career direction and org highlights`
+About (built early, Days 5–6; see the note below)
+46. ~~`feat(about): add playful intro and real photo`~~ done as the About page batch
+47. ~~`feat(about): add education and quick facts`~~ done
+48. ~~`feat(about): add career direction and org highlights`~~ done
+    Still to come: `content(about): add real photo` once the photo arrives.
 
 Experience (Day 18)
 49. `feat(experience): add timeline component`
@@ -193,3 +194,6 @@ Creative, Contact, Notes (Days 24–25)
 - This plan is a guide. If a step changes after review, commit messages change with it.
 - Revision rounds after your reviews become extra `fix:` or `style:` commits on the same day.
 - Some days may have 2 commits or 6; the aim is steady progress, not an exact count.
+- Dec 10, 2026: the About page was built ahead of schedule (commits C1–C8 of the About batch,
+  split across Days 5 and 6). The circuit background now shows on every page. Later days keep
+  their numbers; the freed About day (Day 17) becomes a buffer for revisions.

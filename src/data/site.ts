@@ -1,8 +1,11 @@
 import { notesEnabled } from "./notes";
 
-/** Section ids double as nav anchors. Notes appear only once posts exist. */
+/**
+ * Nav items. Items with `page` link to their own page; the rest are
+ * sections on Home. Notes appear only once posts exist.
+ */
 export const navItems = [
-  { id: "about", label: "About" },
+  { id: "about", label: "About", page: "/about" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },

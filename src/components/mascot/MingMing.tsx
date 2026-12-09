@@ -34,6 +34,8 @@ const pick = (list: string[]) => list[Math.floor(Math.random() * list.length)];
 
 const STORAGE_KEY = "mingming";
 const TOGGLE_EVENT = "mingming-toggle";
+/** Pages can make MingMing say something: see MingMingSays.tsx */
+export const SAY_EVENT = "mingming-say";
 
 const INK = "#0b0910";
 const HEAD =
@@ -111,6 +113,22 @@ export function MingMing() {
       window.clearTimeout(all.bubble);
       window.clearTimeout(all.click);
     };
+  }, [enabled, say, setMood]);
+
+  // Page-specific lines (sent by <MingMingSays />). Wakes him up if he's napping.
+  useEffect(() => {
+    if (!enabled) return;
+    const onSay = (e: Event) => {
+      const text = (e as CustomEvent<string>).detail;
+      if (!text) return;
+      if (moodRef.current === "sleep") {
+        idleAsleep.current = false;
+        setMood("awake");
+      }
+      say(text, 2600);
+    };
+    window.addEventListener(SAY_EVENT, onSay);
+    return () => window.removeEventListener(SAY_EVENT, onSay);
   }, [enabled, say, setMood]);
 
   // Idle → sleep; activity → wake. Eyes follow the pointer while awake.
