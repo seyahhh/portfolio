@@ -2,8 +2,8 @@ import type { TimelineEntry } from "@/lib/types";
 
 /**
  * EXPERIENCE & EDUCATION — rendered top to bottom as a vertical timeline.
- * Periods are free text; fill in exact dates when you have them.
- * Add certifications and training here as new entries when you have them.
+ * Periods are free text. Each organization role is its own entry.
+ * The VA entry stays a one-liner on purpose (no dates or details).
  */
 export const timeline: TimelineEntry[] = [
   {
@@ -19,41 +19,69 @@ export const timeline: TimelineEntry[] = [
     ],
   },
   {
+    id: "internship",
+    kind: "Experience",
+    title: "HR Data Analyst Intern",
+    organization: "Confidential",
+    period: "Jan 2027 – Apr 2027 · Upcoming",
+    description: "Details coming soon.",
+  },
+  {
     id: "va",
     kind: "Experience",
     title: "Virtual Assistant",
     organization: "Real estate coordination & photography production management",
-    description:
-      "Supported real estate coordination tasks and managed photography productions remotely.",
   },
   {
-    id: "comelec",
+    id: "comelec-chair",
     kind: "Leadership",
-    title: "Chairperson (3rd–4th year) · Public Information Officer (1st–2nd year)",
+    title: "Chairperson",
     organization: "LSPU San Pablo COMELEC",
-    description: "Led the campus commission on elections after two years handling its public information.",
+    period: "2025–2027",
+  },
+  {
+    id: "comelec-pio",
+    kind: "Leadership",
+    title: "Public Information Officer",
+    organization: "LSPU San Pablo COMELEC",
+    period: "2023–2025",
   },
   {
     id: "federal-comelec",
     kind: "Leadership",
     title: "Finance Manager",
     organization: "LSPU Federal COMELEC",
-    period: "3rd–4th year",
+    period: "2025–2027",
   },
   {
     id: "octa-algo-comelec",
     kind: "Leadership",
-    title: "COMELEC Chairperson",
-    organization: "OCTA and ALGO",
-    period: "3rd–4th year",
+    title: "Chairperson",
+    organization: "OCTA & ALGO COMELEC",
+    period: "2025–2027",
   },
   {
-    id: "class-rep",
+    id: "octa-rep",
     kind: "Organization",
     title: "Class Representative",
-    organization: "OCTA and ALGO",
-    period: "2nd–4th year",
-    description: "Represented BSCS 2A, 3IS1, and 4IS1.",
+    organization: "OCTA",
+    period: "2024–2027",
+    description: "BSCS 2A, 3IS1, and 4IS1.",
+  },
+  {
+    id: "algo-rep",
+    kind: "Organization",
+    title: "Class Representative",
+    organization: "ALGO",
+    period: "2024–2027",
+    description: "BSCS 2A, 3IS1, and 4IS1.",
+  },
+  {
+    id: "computer-club",
+    kind: "Organization",
+    title: "BSCS 1A Representative",
+    organization: "LSPU San Pablo Computer Club",
+    period: "2023–2024",
   },
   {
     id: "semicolon",
@@ -61,12 +89,5 @@ export const timeline: TimelineEntry[] = [
     title: "Photographer",
     organization: "Semicolon Club, LSPU San Pablo",
     period: "S.Y. 2023–2024",
-  },
-  {
-    id: "computer-club",
-    kind: "Organization",
-    title: "BSCS 1A Representative",
-    organization: "LSPU San Pablo Computer Club",
-    period: "1st year",
   },
 ];
