@@ -1,10 +1,14 @@
 import { profile } from "@/data/profile";
+import { credlyProfileUrl } from "@/data/credentials";
 import { hasHref } from "@/lib/utils";
 import { MingMingToggle } from "@/components/mascot/MingMing";
 import { FxToggle } from "@/components/background/CircuitFilaments";
 
 export function Footer() {
-  const links = profile.socials.filter((s) => hasHref(s.href));
+  const links = [
+    ...profile.socials.filter((s) => hasHref(s.href)).map(({ label, href }) => ({ label, href })),
+    { label: "Credly", href: credlyProfileUrl },
+  ];
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 text-sm text-mute sm:flex-row sm:items-center sm:justify-between sm:px-8">

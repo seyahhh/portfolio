@@ -1,18 +1,28 @@
-import { Mail, Globe } from "lucide-react";
+import { Award, Mail, Globe } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { profile } from "@/data/profile";
+import { credlyProfileUrl } from "@/data/credentials";
 import { hasHref } from "@/lib/utils";
 import { Reveal, Section } from "@/components/ui/Section";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { ContactForm } from "./ContactForm";
 
 const iconFor = (label: string) =>
-  label === "GitHub" ? GithubIcon : label === "LinkedIn" ? LinkedinIcon : label === "Email" ? Mail : Globe;
+  label === "GitHub"
+    ? GithubIcon
+    : label === "LinkedIn"
+      ? LinkedinIcon
+      : label === "Email"
+        ? Mail
+        : label === "Credly"
+          ? Award
+          : Globe;
 
 export function Contact() {
   const links = [
     ...(hasHref(profile.email) ? [{ label: "Email", href: `mailto:${profile.email}`, handle: profile.email }] : []),
     ...profile.socials.filter((s) => hasHref(s.href)),
+    { label: "Credly", href: credlyProfileUrl, handle: "Verified badges" },
   ];
 
   return (

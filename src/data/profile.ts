@@ -57,13 +57,12 @@ export const profile = {
   photoUrl: "/images/avatar.webp",
   photoAlt: "Illustrated portrait of Freesia at her desk, wearing glasses, a black hoodie, and headphones",
 
-  email: "",
+  email: "masakayan.freesia30@gmail.com",
 
   /** Add only the ones you want public. Empty hrefs are hidden. */
   socials: [
-    { label: "LinkedIn", href: "" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/freesia-masakayan/", handle: "in/freesia-masakayan" },
     { label: "GitHub", href: "https://github.com/seyahhh", handle: "@seyahhh" },
-    { label: "Behance", href: "" },
   ] satisfies SocialLink[] as SocialLink[],
 
   /** Shown as small stats in the About section. Keep them factual. */
