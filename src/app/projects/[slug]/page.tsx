@@ -18,7 +18,9 @@ interface Props {
 }
 
 export function generateStaticParams() {
-  return getVisibleProjects().map((p) => ({ slug: p.slug }));
+  return getVisibleProjects()
+    .filter((p) => !p.comingSoon)
+    .map((p) => ({ slug: p.slug }));
 }
 
 export const dynamicParams = false;
@@ -26,6 +28,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = getProject(slug);
+  if (p?.comingSoon) return {};
   if (!p) return {};
   return { title: p.title, description: p.summary };
 }
@@ -33,9 +36,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) notFound();
+  if (!project || project.comingSoon) notFound();
 
-  const all = getVisibleProjects();
+  const all = getVisibleProjects().filter((p) => !p.comingSoon);
   const idx = all.findIndex((p) => p.slug === slug);
   const next = all[(idx + 1) % all.length];
 

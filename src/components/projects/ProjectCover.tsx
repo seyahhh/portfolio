@@ -61,7 +61,7 @@ export function ProjectCover({ project, className, priority }: { project: Projec
       <div className="absolute inset-0 bg-gradient-to-t from-ink-2 via-transparent to-transparent" />
       {/* Oversized monogram instead of a fake screenshot */}
       <span className="absolute -bottom-[0.18em] right-3 font-pixel text-[7rem] font-bold leading-none text-paper/10">
-        {project.title.charAt(0)}
+        {project.comingSoon ? "?" : project.title.charAt(0)}
       </span>
     </div>
   );

@@ -7,6 +7,7 @@ import { ProjectCover } from "./ProjectCover";
 import { StatusBadge } from "./StatusBadge";
 
 export function ProjectCard({ project }: { project: Project }) {
+  if (project.comingSoon) return <ComingSoonCard project={project} />;
   return (
     <article className="group relative flex h-full flex-col border border-line bg-ink-2 transition-all duration-200 hover:-translate-y-1 hover:border-violet hover:shadow-[6px_6px_0_0_var(--color-violet-deep)]">
       <ProjectCover project={project} className="aspect-[16/9] border-b border-line" />
@@ -50,6 +51,28 @@ export function ProjectCard({ project }: { project: Project }) {
             </a>
           )}
         </div>
+      </div>
+    </article>
+  );
+}
+
+/** Clearly labeled placeholder: no link, no status, no technologies. */
+function ComingSoonCard({ project }: { project: Project }) {
+  return (
+    <article
+      className="relative flex h-full flex-col border border-dashed border-line bg-ink-2/60"
+      aria-label={`${project.title}: coming soon`}
+    >
+      <ProjectCover project={project} className="aspect-[16/9] border-b border-dashed border-line opacity-60" />
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-lavender">{project.categories[0]}</span>
+          <span className="ml-auto border border-lavender/40 px-2 py-1 font-pixel text-[10px] uppercase text-lavender">
+            Coming soon
+          </span>
+        </div>
+        <h3 className="mt-3 font-pixel text-lg uppercase leading-tight text-paper/70">{project.title}</h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-mute">{project.summary}</p>
       </div>
     </article>
   );

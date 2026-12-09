@@ -10,6 +10,7 @@ export type ProjectCategory =
   | "Real Estate"
   | "Photography"
   | "AI / Machine Learning"
+  | "Data Analysis"
   | "Productivity"
   | "Experimental";
 
@@ -58,6 +59,11 @@ export interface Project {
    * in production builds. Use this while details are still missing.
    */
   draft?: boolean;
+  /**
+   * Placeholder card for a project that's in the works. Shows as
+   * "Coming soon", can't be clicked, and has no detail page.
+   */
+  comingSoon?: boolean;
   thumbnail?: ProjectImage;
   repoUrl?: string;
   demoUrl?: string;

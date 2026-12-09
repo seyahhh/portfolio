@@ -15,6 +15,7 @@ export const CATEGORIES: ProjectCategory[] = [
   "Real Estate",
   "Photography",
   "AI / Machine Learning",
+  "Data Analysis",
   "Productivity",
   "Experimental",
 ];
@@ -45,7 +46,8 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
     });
   }, [projects, filter, query]);
 
-  const filters: Filter[] = ["All", ...CATEGORIES];
+  // Only show categories that have at least one project.
+  const filters: Filter[] = ["All", ...CATEGORIES.filter((c) => (counts.get(c) ?? 0) > 0)];
 
   return (
     <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
