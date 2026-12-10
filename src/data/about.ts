@@ -69,7 +69,7 @@ export const about = {
   headed: "Next up: an AI/ML or data role where I can keep learning and building useful things.",
 
   nextSteps: [
-    { label: "See projects", href: "/#projects" },
+    { label: "See projects", href: "/projects" },
     {
       label: "Request resume",
       href: `mailto:${EMAIL}?subject=${encodeURIComponent("Resume request")}&body=${encodeURIComponent(resumeRequestBody)}`,

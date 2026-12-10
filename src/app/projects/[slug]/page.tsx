@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <article className="pb-24 pt-28">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
-        <Link href="/#projects" className="inline-flex items-center gap-2 font-pixel text-[11px] uppercase text-mute hover:text-lavender">
+        <Link href="/projects" className="inline-flex items-center gap-2 font-pixel text-[11px] uppercase text-mute hover:text-lavender">
           <ArrowLeft size={14} /> All projects
         </Link>
 

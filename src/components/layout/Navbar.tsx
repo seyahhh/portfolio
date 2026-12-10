@@ -30,11 +30,11 @@ export function Navbar({ items }: { items: NavItem[] }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Highlight the section currently in view (home page only).
+  // Highlight the section currently in view (home page only). Page items
+  // count too, since Home keeps a short teaser section for each of them.
   useEffect(() => {
     if (!onHome) return;
     const els = items
-      .filter((i) => !i.page)
       .map((i) => document.getElementById(i.id))
       .filter(Boolean) as HTMLElement[];
     const obs = new IntersectionObserver(
@@ -60,7 +60,10 @@ export function Navbar({ items }: { items: NavItem[] }) {
   }, [open]);
 
   const href = (item: NavItem) => item.page ?? (onHome ? `#${item.id}` : `/#${item.id}`);
-  const isActive = (item: NavItem) => (item.page ? pathname === item.page : onHome && active === item.id);
+  // Page items stay lit on their sub-pages too (e.g. Projects on /projects/checkmuna).
+  const onItemPage = (item: NavItem) =>
+    !!item.page && (pathname === item.page || pathname.startsWith(`${item.page}/`));
+  const isActive = (item: NavItem) => onItemPage(item) || (onHome && active === item.id);
 
   return (
     <header
@@ -82,7 +85,7 @@ export function Navbar({ items }: { items: NavItem[] }) {
             <li key={item.id}>
               <a
                 href={href(item)}
-                aria-current={isActive(item) ? (item.page ? "page" : "location") : undefined}
+                aria-current={onItemPage(item) ? (pathname === item.page ? "page" : "true") : isActive(item) ? "location" : undefined}
                 className={cn(
                   "px-3 py-2 font-pixel text-[11px] uppercase tracking-wider transition-colors",
                   isActive(item) ? "text-violet-bright" : "text-mute hover:text-lavender",
