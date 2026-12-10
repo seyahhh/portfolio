@@ -3,6 +3,7 @@ import { checkmuna } from "./checkmuna";
 import { communikasyon } from "./communikasyon";
 import { brainBurst } from "./brain-burst";
 import { untoldDiaries } from "./untold-diaries";
+import { resumeBuilder } from "./resume-builder";
 import { comingSoonProjects } from "./coming-soon";
 
 /**
@@ -16,7 +17,14 @@ import { comingSoonProjects } from "./coming-soon";
  *  - `draft: true` hides a project in production until it's filled in.
  *  - `todo` lists what's missing; it shows only in `npm run dev`.
  */
-export const projects: Project[] = [checkmuna, communikasyon, brainBurst, untoldDiaries, ...comingSoonProjects];
+export const projects: Project[] = [
+  checkmuna,
+  communikasyon,
+  brainBurst,
+  untoldDiaries,
+  resumeBuilder,
+  ...comingSoonProjects,
+];
 
 /** Projects visible in the current build. Drafts show only in development. */
 export function getVisibleProjects(): Project[] {
