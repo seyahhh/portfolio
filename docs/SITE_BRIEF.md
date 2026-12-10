@@ -19,7 +19,7 @@ this brief (see "Workflow" at the end).
 |---|---|---|
 | Home `/` | Dark | Hero, featured project, highlights |
 | About `/about` | Dark | Playful first-person story (built Dec 10, 2026) |
-| Projects `/projects` + `/projects/[slug]` | Dark | Filters and search, case studies |
+| Projects `/projects` + `/projects/[slug]` | Dark | Filters and search, case studies (list page built Dec 11, 2026) |
 | Experience `/experience` | Dark | Timeline |
 | Credentials `/credentials` | Dark sticker | Cat badges |
 | Skills `/skills` | Dark | 1–5 self-rated meters |
@@ -69,13 +69,16 @@ Rules: Skip button always visible; Esc skips; reduced motion shows a still FM + 
 **About:** playful, first person. Shows city, school, year level, expected graduation,
 languages, org roles. Not shown: hobbies list, address, phone, age.
 
-**Projects** (all Completed):
+**Projects** (updated Dec 11, 2026):
 - CheckMuna. Roles: project lead, mobile UI/UX, Flutter development, dataset collection
   and annotation, model training and evaluation, web dashboard, research writing.
   Team named (Gandia, Tolentino) and adviser named. No accuracy numbers until the journal
   paper is published. Screenshots allowed, no real product data.
 - CommuniKasyon: frontend developer and designer.
-- Brain Burst Game.
+- Brain Burst Game: In Progress. First built in C#; being rebuilt as a web game and math
+  reviewer (Review Mode with exam tracks). Repo: https://github.com/seyahhh/Brain-Burst-Game
+- Resume Builder: In Progress. Step-by-step resume/CV website (HTML, CSS, JavaScript, Vercel);
+  data wiped on export. Role, year, name, repo and live link still to confirm.
 - Untold Diaries: layout design; 5-person team; live link https://untold-diaries.vercel.app/ ;
   screenshots may be taken from the live site.
 - Coming soon: 2 AI/ML and 2 Data Analyst cards, clearly labeled.
@@ -133,8 +136,9 @@ no form. No phone number.
 1. Real photo for About (the page shows the pixel bust until it arrives)
 2. ~~Expected graduation~~ done: 2027
 3. ~~Home availability line and current status~~ done
-4. Screenshots and repo/demo links: CheckMuna, CommuniKasyon, Brain Burst
-5. Brain Burst details (how it works, year); year/course for CommuniKasyon and Untold Diaries
+4. Screenshots and repo/demo links: CheckMuna, CommuniKasyon (Brain Burst repo added; live link later)
+5. Brain Burst details (how it works, year); year/course for CommuniKasyon and Untold Diaries;
+   Resume Builder role, year, repo and live link
 6. 1–5 rating for every skill
 7. Cal.com or Calendly booking link
 8. Approval of email template wording
@@ -176,4 +180,12 @@ Built ahead of the page order because the content was ready.
 - Home keeps a short About teaser with a "More about me" button; the nav About link opens /about.
 - Copy lives in `src/data/about.ts`. To add the real photo, put it in `public/images/` and set
   `about.photo.src`.
+
+## Projects page (built Dec 11, 2026)
+
+- `/projects` lists every project with category filters, search, and a count by status.
+  MingMing says "pick one. any one. I'll wait." when the page opens.
+- Home keeps a teaser with the first four finished or in-progress projects and a
+  "See all projects" button. The nav Projects link opens /projects and stays lit on case studies.
+- To add a project: copy a file in `src/data/projects/`, fill it in, and list it in `index.ts`.
 

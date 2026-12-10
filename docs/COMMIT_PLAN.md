@@ -123,7 +123,7 @@ Home (Days 12–13)
 36. `feat(home): add View Projects, Hire Me, and Request Resume buttons`
 37. `feat(home): add featured project and highlights`
 
-Projects (Days 14–16)
+Projects (Days 14–16; list page and two project updates done early, Day 7)
 38. `feat(projects): add banner card component`
 39. `assets: add original pixel night banners per category`
 40. `feat(projects): add gallery with filters, search, and Data Analysis category`
@@ -197,3 +197,6 @@ Creative, Contact, Notes (Days 24–25)
 - Dec 10, 2026: the About page was built ahead of schedule (commits C1–C8 of the About batch,
   split across Days 5 and 6). The circuit background now shows on every page. Later days keep
   their numbers; the freed About day (Day 17) becomes a buffer for revisions.
+- Dec 11, 2026: the Projects list page was built early (Day 7 batch, commits P1–P6), with
+  Brain Burst moved to In Progress (web version) and Resume Builder added. Days 14–16 now
+  cover banners, screenshots, and case study write-ups.
