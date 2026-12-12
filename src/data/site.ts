@@ -8,7 +8,7 @@ export const navItems = [
   { id: "about", label: "About", page: "/about" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects", page: "/projects" },
-  { id: "experience", label: "Experience" },
+  { id: "experience", label: "Experience", page: "/experience" },
   { id: "credentials", label: "Badges" },
   { id: "beyond", label: "Beyond" },
   ...(notesEnabled ? [{ id: "notes", label: "Notes" }] : []),
