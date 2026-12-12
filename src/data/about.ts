@@ -2,8 +2,8 @@
  * ABOUT — approved copy (Dec 10, 2026). Keep it short: details live on
  * their own pages (Projects, Experience, Skills, Credentials).
  *
- * Links use the current single-page anchors (/#section). They switch to
- * page routes (/experience, /credentials, …) when the multi-page site is built.
+ * Links point to a page route once that page exists (/projects, /experience);
+ * the rest still use Home anchors (/#section) until their pages are built.
  */
 
 const EMAIL = "masakayan.freesia30@gmail.com";
@@ -20,6 +20,9 @@ const resumeRequestBody = [
   "",
   "Thanks!",
 ].join("\n");
+
+/** Opens an email to Freesia with the resume request template filled in. */
+export const resumeRequestHref = `mailto:${EMAIL}?subject=${encodeURIComponent("Resume request")}&body=${encodeURIComponent(resumeRequestBody)}`;
 
 export const about = {
   /**
@@ -48,7 +51,7 @@ export const about = {
     {
       title: "Data analysis",
       line: "Cleaning messy datasets and turning them into answers. HR data internship up next.",
-      links: [{ label: "Experience", href: "/#experience" }],
+      links: [{ label: "Experience", href: "/experience" }],
     },
     {
       title: "Apps & design",
@@ -63,17 +66,14 @@ export const about = {
   highlights: [
     { when: "2026", text: "Completed my thesis, CheckMuna", href: "/projects/checkmuna" },
     { when: "Nov 2026", text: "Certified IT Specialist – Artificial Intelligence (Certiport)", href: "/#credentials" },
-    { when: "Jan 2027", text: "Starting as an HR Data Analyst Intern", href: "/#experience" },
+    { when: "Jan 2027", text: "Starting as an HR Data Analyst Intern", href: "/experience" },
   ],
 
   headed: "Next up: an AI/ML or data role where I can keep learning and building useful things.",
 
   nextSteps: [
     { label: "See projects", href: "/projects" },
-    {
-      label: "Request resume",
-      href: `mailto:${EMAIL}?subject=${encodeURIComponent("Resume request")}&body=${encodeURIComponent(resumeRequestBody)}`,
-    },
+    { label: "Request resume", href: resumeRequestHref },
     { label: "Say hi", href: "/#contact" },
   ],
 
