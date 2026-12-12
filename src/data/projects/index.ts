@@ -3,7 +3,7 @@ import { checkmuna } from "./checkmuna";
 import { communikasyon } from "./communikasyon";
 import { brainBurst } from "./brain-burst";
 import { untoldDiaries } from "./untold-diaries";
-import { resumeBuilder } from "./resume-builder";
+import { tala } from "./tala";
 import { comingSoonProjects } from "./coming-soon";
 
 /**
@@ -22,7 +22,7 @@ export const projects: Project[] = [
   communikasyon,
   brainBurst,
   untoldDiaries,
-  resumeBuilder,
+  tala,
   ...comingSoonProjects,
 ];
 
