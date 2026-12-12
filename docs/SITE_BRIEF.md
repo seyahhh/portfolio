@@ -75,8 +75,9 @@ languages, org roles. Not shown: hobbies list, address, phone, age.
   Team named (Gandia, Tolentino) and adviser named. No accuracy numbers until the journal
   paper is published. Screenshots allowed, no real product data.
 - CommuniKasyon: frontend developer and designer.
-- Brain Burst Game: In Progress. First built in C#; being rebuilt as a web game and math
-  reviewer (Review Mode with exam tracks). Repo: https://github.com/seyahhh/Brain-Burst-Game
+- Brain Burst Game: In Progress. C# math quiz (2024), now a Blazor WebAssembly web game with
+  Review Mode (4 Philippine exam tracks). Repo: https://github.com/seyahhh/Brain-Burst-Game
+  Live: https://brain-burst-bame.vercel.app/ . Next goal: topics up to master's level.
 - Resume Builder: In Progress. Step-by-step resume/CV website (HTML, CSS, JavaScript, Vercel);
   data wiped on export. Role, year, name, repo and live link still to confirm.
 - Untold Diaries: layout design; 5-person team; live link https://untold-diaries.vercel.app/ ;
@@ -136,8 +137,8 @@ no form. No phone number.
 1. Real photo for About (the page shows the pixel bust until it arrives)
 2. ~~Expected graduation~~ done: 2027
 3. ~~Home availability line and current status~~ done
-4. Screenshots and repo/demo links: CheckMuna, CommuniKasyon (Brain Burst repo added; live link later)
-5. Brain Burst details (how it works, year); year/course for CommuniKasyon and Untold Diaries;
+4. Screenshots and repo/demo links: CheckMuna, CommuniKasyon; Brain Burst screenshots (links added)
+5. ~~Brain Burst details~~ done (from the repo); year/course for CommuniKasyon and Untold Diaries;
    Resume Builder role, year, repo and live link
 6. 1–5 rating for every skill
 7. Cal.com or Calendly booking link
