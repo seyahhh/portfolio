@@ -139,10 +139,10 @@ About (built early, Days 5–6; see the note below)
 48. ~~`feat(about): add career direction and org highlights`~~ done
     Still to come: `content(about): add real photo` once the photo arrives.
 
-Experience (Day 18)
-49. `feat(experience): add timeline component`
-50. `content(experience): add education, internship, and VA entries`
-51. `content(experience): add organization and leadership entries`
+Experience (built early, Day 8; see the note below)
+49. ~~`feat(experience): add timeline component`~~ done
+50. ~~`content(experience): add education, internship, and VA entries`~~ done
+51. ~~`content(experience): add organization and leadership entries`~~ done
 
 Credentials (Days 19–20)
 52. `refactor(credentials): move badge sheet to its own page`
@@ -200,3 +200,6 @@ Creative, Contact, Notes (Days 24–25)
 - Dec 11, 2026: the Projects list page was built early (Day 7 batch, commits P1–P6), with
   Brain Burst moved to In Progress (web version) and Resume Builder added. Days 14–16 now
   cover banners, screenshots, and case study write-ups.
+- Dec 12, 2026: the Experience page was built early (Day 8 batch), the Resume Builder card was
+  renamed to Tala, and the practice file menu.txt was removed. The freed Experience day (Day 18)
+  becomes a buffer.

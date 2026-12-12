@@ -20,7 +20,7 @@ this brief (see "Workflow" at the end).
 | Home `/` | Dark | Hero, featured project, highlights |
 | About `/about` | Dark | Playful first-person story (built Dec 10, 2026) |
 | Projects `/projects` + `/projects/[slug]` | Dark | Filters and search, case studies (list page built Dec 11, 2026) |
-| Experience `/experience` | Dark | Timeline |
+| Experience `/experience` | Dark | Now & next cards, role map by school year (built Dec 12, 2026) |
 | Credentials `/credentials` | Dark sticker | Cat badges |
 | Skills `/skills` | Dark | 1–5 self-rated meters |
 | Services `/services` | Dark sticker | 5 services, email inquiry templates |
@@ -78,8 +78,9 @@ languages, org roles. Not shown: hobbies list, address, phone, age.
 - Brain Burst Game: In Progress. C# math quiz (2024), now a Blazor WebAssembly web game with
   Review Mode (4 Philippine exam tracks). Repo: https://github.com/seyahhh/Brain-Burst-Game
   Live: https://brain-burst-bame.vercel.app/ . Next goal: topics up to master's level.
-- Resume Builder: In Progress. Step-by-step resume/CV website (HTML, CSS, JavaScript, Vercel);
-  data wiped on export. Role, year, name, repo and live link still to confirm.
+- Tala (Tala: CV & Resume Maker, formerly "Resume Builder"): In Progress. Step-by-step resume/CV
+  website (HTML, CSS, JavaScript, Vercel); 10+ formats each for resumes and CVs; works on phone and
+  laptop; data wiped on export. Role, year, repo and live link still to confirm.
 - Untold Diaries: layout design; 5-person team; live link https://untold-diaries.vercel.app/ ;
   screenshots may be taken from the live site.
 - Coming soon: 2 AI/ML and 2 Data Analyst cards, clearly labeled.
@@ -139,7 +140,7 @@ no form. No phone number.
 3. ~~Home availability line and current status~~ done
 4. Screenshots and repo/demo links: CheckMuna, CommuniKasyon; Brain Burst screenshots (links added)
 5. ~~Brain Burst details~~ done (from the repo); year/course for CommuniKasyon and Untold Diaries;
-   Resume Builder role, year, repo and live link
+   Tala role, year, repo and live link
 6. 1–5 rating for every skill
 7. Cal.com or Calendly booking link
 8. Approval of email template wording
@@ -189,4 +190,13 @@ Built ahead of the page order because the content was ready.
 - Home keeps a teaser with the first four finished or in-progress projects and a
   "See all projects" button. The nav Projects link opens /projects and stays lit on case studies.
 - To add a project: copy a file in `src/data/projects/`, fill it in, and list it in `index.ts`.
+
+## Experience page (built Dec 12, 2026)
+
+- `/experience`: stats (roles, organizations, serving since), "Now & next" cards for school and
+  the upcoming internship, the VA one-liner, and a role map of the 8 leadership and organization
+  roles drawn by school year with a "now" marker (solid = done, striped = still ahead).
+- MingMing says "she runs elections. I run naps." when the page opens.
+- Home keeps a teaser (school, internship, role count) with a "See full experience" button.
+- Everything comes from `src/data/experience.ts`; the role map reads the years from each period.
 
