@@ -10,7 +10,7 @@ export const checkmuna: Project = {
   role: "Project lead · Mobile UI/UX design · Flutter development · Dataset collection and annotation · Model training and evaluation · Web dashboard · Research writing",
   team: ["Freesia Mae Masakayan", "Ricci Zasha S. Gandia", "Mhartin Jhamal E. Tolentino"],
   adviser: "Reymar V. Manaloto",
-  context: "Undergraduate thesis · LSPU-SPCC · BSCS Intelligent Systems",
+  context: "Undergraduate thesis (CMSC 501–502) · LSPU-SPCC · BSCS Intelligent Systems · Defended October 2026",
   year: "2026",
   featured: true,
   technologies: [
