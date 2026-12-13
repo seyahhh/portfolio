@@ -74,15 +74,18 @@ languages, org roles. Not shown: hobbies list, address, phone, age.
   and annotation, model training and evaluation, web dashboard, research writing.
   Team named (Gandia, Tolentino) and adviser named. No accuracy numbers until the journal
   paper is published. Screenshots allowed, no real product data.
-- CommuniKasyon: frontend developer and designer.
+- CommuniKasyon (Filipino Alphabet Sign Language Translator): frontend developer and designer;
+  academic HCI project, May 2026, same team as CheckMuna. Details from the HCI documentation PDF.
 - Brain Burst Game: In Progress. C# math quiz (2024), now a Blazor WebAssembly web game with
   Review Mode (4 Philippine exam tracks). Repo: https://github.com/seyahhh/Brain-Burst-Game
   Live: https://brain-burst-bame.vercel.app/ . Next goal: topics up to master's level.
 - Tala (Tala: CV & Resume Maker, formerly "Resume Builder"): In Progress. Step-by-step resume/CV
-  website (HTML, CSS, JavaScript, Vercel); 10+ formats each for resumes and CVs; works on phone and
-  laptop; data wiped on export. Role, year, repo and live link still to confirm.
-- Untold Diaries: layout design; 5-person team; live link https://untold-diaries.vercel.app/ ;
-  screenshots may be taken from the live site.
+  website (HTML, CSS, JavaScript, Vercel); 20 formats (10 resume, 10 CV); works on phone and laptop;
+  data stays in the browser. Solo project, 2026. Live: https://tala-cv-resume.vercel.app/
+  Repo: https://github.com/seyahhh/tala-cv-resume
+- Untold Diaries: layout design; 5-person team; academic project, 2025; features listed from the
+  live site. Live: https://untold-diaries.vercel.app/ Repo: https://github.com/nathsuki73/untold-diaries
+  (Nathaniel's). Card says "layout design" only, without mentioning the Nov 2026 redesign.
 - Coming soon: 2 AI/ML and 2 Data Analyst cards, clearly labeled.
 - Add a "Data Analysis" category; hide empty categories. Robot car removed.
 
@@ -139,8 +142,7 @@ no form. No phone number.
 2. ~~Expected graduation~~ done: 2027
 3. ~~Home availability line and current status~~ done
 4. Screenshots and repo/demo links: CheckMuna, CommuniKasyon; Brain Burst screenshots (links added)
-5. ~~Brain Burst details~~ done (from the repo); year/course for CommuniKasyon and Untold Diaries;
-   Tala role, year, repo and live link
+5. ~~Project details~~ done Dec 13, 2026 (Brain Burst, CommuniKasyon, Untold Diaries, Tala)
 6. 1–5 rating for every skill
 7. Cal.com or Calendly booking link
 8. Approval of email template wording
@@ -199,4 +201,11 @@ Built ahead of the page order because the content was ready.
 - MingMing says "she runs elections. I run naps." when the page opens.
 - Home keeps a teaser (school, internship, role count) with a "See full experience" button.
 - Everything comes from `src/data/experience.ts`; the role map reads the years from each period.
+
+## Project write-ups (Dec 13, 2026)
+
+All five projects now have full case studies (overview, problem, solution, users, features,
+process, challenges). Sources: CheckMuna from the thesis notes; CommuniKasyon from the HCI PDF;
+Untold Diaries from the live site and its repo; Tala and Brain Burst from their repos and live sites.
+Still missing for every project: screenshots.
 
