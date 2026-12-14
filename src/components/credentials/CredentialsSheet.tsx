@@ -1,49 +1,17 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, ExternalLink, X } from "lucide-react";
 import type { Credential, CredentialField } from "@/lib/types";
 import { CREDENTIAL_FIELDS, MORE_BADGE_IDS, credlyBadgeUrl, credlyProfileUrl, sortedCredentials } from "@/data/credentials";
 import { cn } from "@/lib/utils";
+import { BadgeImage } from "./BadgeImage";
 import { CatHead, RingStar, SolidStar } from "./CatHead";
 
 type Filter = "All" | CredentialField;
 
 const monthYear = (iso: string) =>
   new Date(iso + "T00:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" });
-
-/** Credly badge art, with a monogram fallback if the image can't load. */
-function BadgeImage({ c, size, className }: { c: Credential; size: number; className?: string }) {
-  const [failed, setFailed] = useState(false);
-  if (!c.image || failed) {
-    const initials = c.issuer
-      .split(/[\s,-]+/)
-      .filter((w) => /^[A-Z]/.test(w))
-      .slice(0, 2)
-      .map((w) => w[0])
-      .join("");
-    return (
-      <span
-        className={cn("grid place-items-center rounded-full border-2 border-[#0b0910] bg-white font-pixel text-[#0b0910]", className)}
-        style={{ width: size, height: size, fontSize: size / 3.2 }}
-        aria-hidden="true"
-      >
-        {initials}
-      </span>
-    );
-  }
-  return (
-    <Image
-      src={c.image}
-      alt={`${c.name} badge`}
-      width={size}
-      height={size}
-      className={cn("object-contain", className)}
-      onError={() => setFailed(true)}
-    />
-  );
-}
 
 export function CredentialsSheet() {
   const all = useMemo(() => sortedCredentials(), []);
