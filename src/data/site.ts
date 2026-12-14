@@ -9,7 +9,7 @@ export const navItems = [
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects", page: "/projects" },
   { id: "experience", label: "Experience", page: "/experience" },
-  { id: "credentials", label: "Badges" },
+  { id: "credentials", label: "Badges", page: "/credentials" },
   { id: "beyond", label: "Beyond" },
   ...(notesEnabled ? [{ id: "notes", label: "Notes" }] : []),
   { id: "contact", label: "Contact" },

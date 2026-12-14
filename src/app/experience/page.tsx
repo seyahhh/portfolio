@@ -134,7 +134,7 @@ export default function ExperiencePage() {
               <ButtonLink href={resumeRequestHref}>
                 <Mail size={14} /> Request resume
               </ButtonLink>
-              <ButtonLink href="/#credentials" variant="outline">
+              <ButtonLink href="/credentials" variant="outline">
                 See credentials <ArrowRight size={14} />
               </ButtonLink>
             </div>

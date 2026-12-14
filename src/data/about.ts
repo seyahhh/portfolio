@@ -2,7 +2,7 @@
  * ABOUT — approved copy (Dec 10, 2026). Keep it short: details live on
  * their own pages (Projects, Experience, Skills, Credentials).
  *
- * Links point to a page route once that page exists (/projects, /experience);
+ * Links point to a page route once that page exists (/projects, /experience, /credentials);
  * the rest still use Home anchors (/#section) until their pages are built.
  */
 
@@ -65,7 +65,7 @@ export const about = {
 
   highlights: [
     { when: "2026", text: "Completed my thesis, CheckMuna", href: "/projects/checkmuna" },
-    { when: "Nov 2026", text: "Certified IT Specialist – Artificial Intelligence (Certiport)", href: "/#credentials" },
+    { when: "Nov 2026", text: "Certified IT Specialist – Artificial Intelligence (Certiport)", href: "/credentials" },
     { when: "Jan 2027", text: "Starting as an HR Data Analyst Intern", href: "/experience" },
   ],
 
