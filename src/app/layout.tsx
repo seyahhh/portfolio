@@ -10,6 +10,7 @@ import { Footer } from "@/components/layout/Footer";
 import { EasterEgg } from "@/components/layout/EasterEgg";
 import { PawCursor } from "@/components/layout/PawCursor";
 import { MingMing } from "@/components/mascot/MingMing";
+import { SecretBunny } from "@/components/mascot/SecretBunny";
 import { CircuitFilaments } from "@/components/background/CircuitFilaments";
 import { profile } from "@/data/profile";
 import { navItems } from "@/data/site";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <EasterEgg />
         <MingMing />
+        <SecretBunny />
         <PawCursor />
       </body>
     </html>
