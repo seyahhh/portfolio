@@ -7,6 +7,7 @@ export const communikasyon: Project = {
     "A Filipino Alphabet Sign Language translator for Windows that turns hand signs into written letters using an ordinary webcam.",
   categories: ["AI / Machine Learning", "Applications", "Academic"],
   status: "Completed",
+  thumbnail: { src: "/images/projects/communikasyon/cover.webp", alt: "CommuniKasyon title in glowing pixel letters over a night city, with a hand-sign icon" },
   role: "Frontend developer and designer",
   team: ["Freesia Mae Masakayan", "Ricci Zasha S. Gandia", "Mhartin Jhamal E. Tolentino"],
   context: "Academic project · Human-Computer Interaction · LSPU-SPCC College of Computer Studies",

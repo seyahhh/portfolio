@@ -7,6 +7,7 @@ export const untoldDiaries: Project = {
     "An anonymous note-sharing website: write to someone, pair the note with a song, and read what others never got to say.",
   categories: ["Web Development", "Academic"],
   status: "Completed",
+  thumbnail: { src: "/images/projects/untold-diaries/cover.webp", alt: "Untold Diaries title in glowing pixel letters over a wall of glowing screens" },
   role: "Layout design",
   team: [
     "Gio Andrew Briones",

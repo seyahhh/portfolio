@@ -6,6 +6,7 @@ export const brainBurst: Project = {
   summary: "A math quiz game I first wrote in C#, now playable in the browser, with a Review Mode for Philippine exams.",
   categories: ["Applications", "Web Development", "Experimental"],
   status: "In Progress",
+  thumbnail: { src: "/images/projects/brain-burst/cover.webp", alt: "Brain Burst title screen in glowing pixel letters" },
   year: "2024 · web version 2026",
   technologies: ["C#", ".NET", "Blazor WebAssembly", "Vercel"],
   repoUrl: "https://github.com/seyahhh/Brain-Burst-Game",

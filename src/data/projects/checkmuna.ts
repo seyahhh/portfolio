@@ -7,6 +7,7 @@ export const checkmuna: Project = {
     "A lightweight multimodal vision system that screens food supplement packaging for FDA compliance, on an Android phone, offline.",
   categories: ["Academic", "AI / Machine Learning", "Applications"],
   status: "Completed",
+  thumbnail: { src: "/images/projects/checkmuna/cover.webp", alt: "CheckMuna title in glowing pixel letters over a figure in a hoodie facing a wall of monitors" },
   role: "Project lead · Mobile UI/UX design · Flutter development · Dataset collection and annotation · Model training and evaluation · Web dashboard · Research writing",
   team: ["Freesia Mae Masakayan", "Ricci Zasha S. Gandia", "Mhartin Jhamal E. Tolentino"],
   adviser: "Reymar V. Manaloto",

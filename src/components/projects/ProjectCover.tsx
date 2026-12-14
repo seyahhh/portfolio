@@ -14,8 +14,8 @@ function seeded(slug: string) {
 }
 
 /**
- * Shows the project's real thumbnail when one is set. Otherwise draws a
- * generated pixel-art cover (clearly a graphic, not a fake screenshot).
+ * Shows the project's cover image when one is set (pixel art stays crisp when
+ * scaled up). Otherwise draws a generated pixel-art cover.
  */
 export function ProjectCover({ project, className, priority }: { project: Project; className?: string; priority?: boolean }) {
   if (project.thumbnail) {
@@ -26,7 +26,7 @@ export function ProjectCover({ project, className, priority }: { project: Projec
           alt={project.thumbnail.alt}
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover"
+          className="object-cover transition-transform duration-500 [image-rendering:pixelated] group-hover:scale-[1.03] motion-reduce:transition-none"
           priority={priority}
         />
       </div>

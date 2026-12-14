@@ -7,6 +7,7 @@ export const tala: Project = {
     "A free, private CV and resume maker: choose a resume, academic CV, or Philippine-style CV, fill it in step by step with a live preview, and download it. Nothing leaves your browser.",
   categories: ["Web Development", "Productivity"],
   status: "In Progress",
+  thumbnail: { src: "/images/projects/tala/cover.webp", alt: "Tala title in glowing pixel letters in a starry sky above a night city" },
   role: "Solo project · Design and development",
   year: "2026",
   technologies: ["HTML", "CSS", "JavaScript (ES modules)", "jsPDF", "html2canvas", "Playwright", "Vercel"],
