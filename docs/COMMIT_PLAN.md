@@ -144,7 +144,7 @@ Experience (built early, Day 8; see the note below)
 50. ~~`content(experience): add education, internship, and VA entries`~~ done
 51. ~~`content(experience): add organization and leadership entries`~~ done
 
-Credentials (Days 19–20)
+Credentials (built early, Day 11; see the note below)
 52. `refactor(credentials): move badge sheet to its own page`
 53. `style(credentials): apply final design from Phase 2`
 54. `feat(credentials): add collapsible More badges group`
@@ -203,3 +203,5 @@ Creative, Contact, Notes (Days 24–25)
 - Dec 12, 2026: the Experience page was built early (Day 8 batch), the Resume Builder card was
   renamed to Tala, and the practice file menu.txt was removed. The freed Experience day (Day 18)
   becomes a buffer.
+- Dec 14, 2026: the Credentials page was built early (Day 11 batch). Days 19–20 become buffer days.
+- Dec 14, 2026 (Day 12): project covers, Projects backdrop, empty-field cleanup, and the secret bunny.

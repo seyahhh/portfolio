@@ -21,7 +21,7 @@ this brief (see "Workflow" at the end).
 | About `/about` | Dark | Playful first-person story (built Dec 10, 2026) |
 | Projects `/projects` + `/projects/[slug]` | Dark | Filters and search, case studies (list page built Dec 11, 2026) |
 | Experience `/experience` | Dark | Now & next cards, role map by school year (built Dec 12, 2026) |
-| Credentials `/credentials` | Dark sticker | Cat badges |
+| Credentials `/credentials` | Dark sticker | Cat badges, issuer/year/skill breakdowns (built Dec 14, 2026) |
 | Skills `/skills` | Dark | 1–5 self-rated meters |
 | Services `/services` | Dark sticker | 5 services, email inquiry templates |
 | Creative `/creative` | Dark sticker | "Coming soon" with MingMing |
@@ -208,4 +208,30 @@ All five projects now have full case studies (overview, problem, solution, users
 process, challenges). Sources: CheckMuna from the thesis notes; CommuniKasyon from the HCI PDF;
 Untold Diaries from the live site and its repo; Tala and Brain Burst from their repos and live sites.
 Still missing for every project: screenshots.
+
+## Credentials page (built Dec 14, 2026)
+
+- `/credentials`: the full cat badge sheet (filters, featured certification, "More badges",
+  details dialog with Credly verification), then "At a glance": badges by issuer, by year earned,
+  and every skill the badges cover with a count.
+- MingMing says "18 badges. I have zero. rude." (the number follows the badge count).
+- Home keeps a teaser: the featured certification, six recent badges, and "See all 18 badges".
+- New badges: add them to `src/data/credentials.ts`; the page, counts, and teaser update themselves.
+
+## Project covers, backdrop, and secret bunny (Dec 14, 2026)
+
+- Covers (pixel art supplied by Freesia, saved in `public/images/projects/<slug>/cover.webp`):
+  Tala = starry night city, Untold Diaries = wall of screens, CheckMuna = hooded coder at monitors,
+  CommuniKasyon and Brain Burst = their own title-screen art. CheckMuna, Untold Diaries and Tala
+  have their titles added in the same glowing pixel-tile lettering (with dissolving pixels and a
+  neon frame), so all five read as one set. Coming-soon cards keep the generated pixel covers.
+  Pixel art is drawn crisp when scaled up and zooms slightly on hover. Case-study banners show
+  covers at 16:9 so the lettering and frame are never cropped.
+- The /projects header has the night city behind it, faded into the page.
+- Project pages leave out empty fields (role, context, year, screenshots) instead of showing
+  placeholder boxes, in local preview and live alike. Every project has a summary and a status.
+- Secret bunny on every page: double-click an empty spot and it pops up there, then hops off;
+  type "bunny" (outside a text field) and it hops across the bottom. MingMing comments each time.
+  Double-clicks on text, links, buttons and fields are ignored. Reduced motion: it fades in and out.
+- The Pinterest art (covers, backdrop, bunny) belongs to other artists: credit them if found.
 
