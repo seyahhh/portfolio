@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { getVisibleProjects } from "@/data/projects";
 import type { ProjectStatus } from "@/lib/types";
@@ -25,8 +26,28 @@ export default function ProjectsPage() {
   );
 
   return (
-    <div className="pb-24 pt-28 sm:pt-32">
+    <div className="relative isolate pb-24 pt-28 sm:pt-32">
       <MingMingSays line="pick one. any one. I'll wait." />
+
+      {/* Night-city backdrop behind the header, fading into the page */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[620px] overflow-hidden sm:h-[680px]"
+        style={{
+          maskImage: "linear-gradient(to bottom, black 35%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 35%, transparent 100%)",
+        }}
+      >
+        <Image
+          src="/images/projects/backdrop-night-city.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-bottom opacity-50 [image-rendering:pixelated]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/50 to-ink/20" />
+      </div>
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
