@@ -6,10 +6,9 @@ import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import { getProject, getVisibleProjects } from "@/data/projects";
 import type { Project } from "@/lib/types";
-import { hasHref, isDev } from "@/lib/utils";
+import { hasHref } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/Button";
 import { PixelFrame, PixelHeart } from "@/components/ui/Pixel";
-import { Placeholder, TodoList } from "@/components/ui/Placeholder";
 import { ProjectCover } from "@/components/projects/ProjectCover";
 import { StatusBadge } from "@/components/projects/StatusBadge";
 
@@ -63,11 +62,13 @@ export default async function ProjectPage({ params }: Props) {
           <h1 className="mt-6 font-pixel text-4xl uppercase leading-none text-paper sm:text-7xl">{project.title}</h1>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-mute sm:text-xl">{project.summary}</p>
 
-          <dl className="mt-8 grid gap-px border border-line bg-line sm:auto-cols-fr sm:grid-flow-col">
-            <Meta label="Role" value={project.role} placeholder="your role" />
-            <Meta label="Context" value={project.context} placeholder="course / context" />
-            <Meta label="Year" value={project.year} placeholder="year" />
-          </dl>
+          {(project.role || project.context || project.year) && (
+            <dl className="mt-8 grid gap-px border border-line bg-line sm:auto-cols-fr sm:grid-flow-col">
+              <Meta label="Role" value={project.role} />
+              <Meta label="Context" value={project.context} />
+              <Meta label="Year" value={project.year} />
+            </dl>
+          )}
 
           <div className="mt-8 flex flex-wrap gap-3">
             {hasHref(project.repoUrl) && (
@@ -86,11 +87,15 @@ export default async function ProjectPage({ params }: Props) {
               </ButtonLink>
             ))}
           </div>
-          <TodoList items={project.todo} className="mt-8" />
         </header>
 
         <PixelFrame className="mt-12">
-          <ProjectCover project={project} className="aspect-[21/9] border border-line" priority />
+          {/* Title-screen covers are 16:9; the generated pattern can be wider. */}
+          <ProjectCover
+            project={project}
+            className={project.thumbnail ? "aspect-video border border-line" : "aspect-[21/9] border border-line"}
+            priority
+          />
         </PixelFrame>
 
         {/* Body */}
@@ -191,13 +196,13 @@ export default async function ProjectPage({ params }: Props) {
   );
 }
 
-/** Shows a metadata cell; missing values show a placeholder in dev and are omitted in production. */
-function Meta({ label, value, placeholder }: { label: string; value?: string; placeholder: string }) {
-  if (!value && !isDev) return null;
+/** Shows a metadata cell; a missing value is left out entirely. */
+function Meta({ label, value }: { label: string; value?: string }) {
+  if (!value) return null;
   return (
     <div className="bg-ink-2 p-4">
       <dt className="font-pixel text-[10px] uppercase text-mute">{label}</dt>
-      <dd className="mt-1 text-sm text-paper">{value ?? <Placeholder label={placeholder} />}</dd>
+      <dd className="mt-1 text-sm text-paper">{value}</dd>
     </div>
   );
 }
@@ -265,7 +270,7 @@ function Workflow({ steps }: { steps: string[] }) {
 
 function Screenshots({ project }: { project: Project }) {
   if (!project.screenshots || project.screenshots.length === 0) {
-    return <Placeholder label={`screenshots → public/images/projects/${project.slug}/ and project.screenshots`} />;
+    return null;
   }
   return (
     <Block title="Screenshots">
