@@ -25,7 +25,7 @@ this brief (see "Workflow" at the end).
 | Skills `/skills` | Dark | 1–5 self-rated meters |
 | Services `/services` | Dark sticker | 5 services, email inquiry templates |
 | Creative `/creative` | Dark sticker | "Coming soon" with MingMing |
-| Contact `/contact` | Dark sticker | Email, links, booking |
+| Contact `/contact` | Dark sticker | Email, links, ready-made emails, booking (built Dec 17, 2026) |
 | Notes `/notes` | – | Built, hidden until the first post |
 | 404 | Dark sticker | Chaotic MingMing |
 
@@ -234,4 +234,17 @@ Still missing for every project: screenshots.
   type "bunny" (outside a text field) and it hops across the bottom. MingMing comments each time.
   Double-clicks on text, links, buttons and fields are ignored. Reduced motion: it fades in and out.
 - The Pinterest art (covers, backdrop, bunny) belongs to other artists: credit them if found.
+
+## Contact page (built Dec 17, 2026)
+
+- `/contact`: email (with a copy button), LinkedIn, GitHub, Credly, location, and time zone
+  (Philippine time, UTC+8), plus four ready-made emails as tabs: Job or internship, Freelance
+  project, Request resume, Just saying hi. Each can be copied, opened in Gmail, or opened in the
+  email app. `/contact#freelance` (etc.) opens a specific one.
+- No form: the old Formspree form, its environment variable, and its README section are removed.
+- Booking button appears once `bookingUrl` is set in `src/data/contact.ts` (Cal.com or Calendly).
+- MingMing says "send her an email. I'll guard the inbox."
+- Home keeps the links plus shortcuts to each ready-made email. The Hero's Contact button, the About
+  page's "Say hi", and the Projects page's "Get in touch" now open /contact.
+- The resume request email is defined once in `src/data/contact.ts` and reused everywhere.
 
