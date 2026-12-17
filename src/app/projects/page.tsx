@@ -91,7 +91,7 @@ export default function ProjectsPage() {
         <Reveal>
           <div className="mt-20 flex flex-col items-start gap-5 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-xl text-lg text-paper/90">Want the story behind one of these, or have a project in mind?</p>
-            <ButtonLink href="/#contact">
+            <ButtonLink href="/contact">
               Get in touch <ArrowRight size={14} />
             </ButtonLink>
           </div>

@@ -12,5 +12,5 @@ export const navItems = [
   { id: "credentials", label: "Badges", page: "/credentials" },
   { id: "beyond", label: "Beyond" },
   ...(notesEnabled ? [{ id: "notes", label: "Notes" }] : []),
-  { id: "contact", label: "Contact" },
+  { id: "contact", label: "Contact", page: "/contact" },
 ];

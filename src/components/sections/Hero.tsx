@@ -64,7 +64,7 @@ export function Hero() {
               <ButtonLink href="#about" variant="outline">
                 <User size={14} /> About me
               </ButtonLink>
-              <ButtonLink href="#contact" variant="outline">
+              <ButtonLink href="/contact" variant="outline">
                 <Mail size={14} /> Contact me
               </ButtonLink>
               {hasHref(profile.resumeUrl) ? (

@@ -1,28 +1,15 @@
+import { mailtoHref, templateById } from "./contact";
+
 /**
  * ABOUT — approved copy (Dec 10, 2026). Keep it short: details live on
  * their own pages (Projects, Experience, Skills, Credentials).
  *
- * Links point to a page route once that page exists (/projects, /experience, /credentials);
+ * Links point to a page route once that page exists (/projects, /experience, /credentials, /contact);
  * the rest still use Home anchors (/#section) until their pages are built.
  */
 
-const EMAIL = "masakayan.freesia30@gmail.com";
-
-const resumeRequestBody = [
-  "Hi Freesia,",
-  "",
-  "Could you send me your resume?",
-  "",
-  "Name:",
-  "Company / organization:",
-  "Role I'm hiring for:",
-  "Message:",
-  "",
-  "Thanks!",
-].join("\n");
-
 /** Opens an email to Freesia with the resume request template filled in. */
-export const resumeRequestHref = `mailto:${EMAIL}?subject=${encodeURIComponent("Resume request")}&body=${encodeURIComponent(resumeRequestBody)}`;
+export const resumeRequestHref = mailtoHref(templateById("resume")!);
 
 export const about = {
   /**
@@ -74,7 +61,7 @@ export const about = {
   nextSteps: [
     { label: "See projects", href: "/projects" },
     { label: "Request resume", href: resumeRequestHref },
-    { label: "Say hi", href: "/#contact" },
+    { label: "Say hi", href: "/contact" },
   ],
 
   /** MingMing's line for the About page (used when the page is built). */
