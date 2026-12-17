@@ -61,22 +61,16 @@ Put it in `public/images/` and set `photoUrl` in `profile.ts`. Otherwise the pix
 
 ---
 
-## Contact form
+## Contact
 
-The form validates in the browser. To actually deliver messages it needs a form endpoint:
-
-1. Create a free form at [formspree.io](https://formspree.io) (or any service that accepts JSON POSTs).
-2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT=https://formspree.io/f/xxxxxx`.
-3. On Vercel, add the same variable under **Project → Settings → Environment Variables**, then redeploy.
-
-Without the variable, the form says plainly that it isn't connected and offers your email instead. It never shows a
-fake "sent" message.
+There's no form: visitors email you directly. The Contact page offers ready-made emails (job or internship,
+freelance project, resume request, just saying hi) that open in Gmail or the visitor's email app, or copy
+to the clipboard. Edit them, and add your booking link, in `src/data/contact.ts`.
 
 ### Environment variables
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` | No | Form submission URL (e.g. Formspree) |
 | `NEXT_PUBLIC_SITE_URL` | No | Your deployed URL, used for metadata/Open Graph |
 
 Never commit `.env.local`; it's already in `.gitignore`.
