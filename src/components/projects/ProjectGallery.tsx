@@ -64,7 +64,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search projects…"
-            className="w-full border border-line bg-ink-2 py-2.5 pl-9 pr-8 font-mono text-sm text-paper placeholder:text-mute/70 focus:border-violet focus:outline-none"
+            className="w-full border border-line bg-ink-2 py-2.5 pl-9 pr-8 font-mono text-sm text-paper placeholder:text-mute focus:border-violet focus:outline-none"
           />
           {query && (
             <button
@@ -97,7 +97,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                   >
                     <PixelHeart className={cn("h-2.5 w-3 shrink-0", active ? "text-violet" : "opacity-0")} />
                     {f === "All" ? "All projects" : f}
-                    <span className="ml-auto pl-2 font-mono text-[10px] text-mute/70">{count}</span>
+                    <span className="ml-auto pl-2 font-mono text-[10px] text-mute">{count}</span>
                   </button>
                 </li>
               );

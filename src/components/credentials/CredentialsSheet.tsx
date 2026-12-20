@@ -153,28 +153,30 @@ export function CredentialsSheet() {
         <RingStar className="pointer-events-none absolute bottom-24 right-8 hidden h-14 w-14 -rotate-6 sm:block" rings={3} />
 
         {/* counters */}
-        <dl className="relative flex flex-wrap gap-x-8 gap-y-3 font-pixel text-[11px] uppercase">
-          <div className="flex items-baseline gap-2">
-            <dt>Badges</dt>
-            <dd className="text-2xl">{all.length}</dd>
-          </div>
-          <div className="flex items-baseline gap-2">
-            <dt>Certification</dt>
-            <dd className="text-2xl">{certCount}</dd>
-          </div>
-          <div className="flex items-baseline gap-2">
-            <dt>Latest</dt>
-            <dd className="text-2xl">{monthYear(latest.issued)}</dd>
-          </div>
+        <div className="relative flex flex-wrap items-center gap-x-8 gap-y-3">
+          <dl className="flex flex-wrap gap-x-8 gap-y-3 font-pixel text-[11px] uppercase">
+            <div className="flex items-baseline gap-2">
+              <dt>Badges</dt>
+              <dd className="text-2xl">{all.length}</dd>
+            </div>
+            <div className="flex items-baseline gap-2">
+              <dt>Certification</dt>
+              <dd className="text-2xl">{certCount}</dd>
+            </div>
+            <div className="flex items-baseline gap-2">
+              <dt>Latest</dt>
+              <dd className="text-2xl">{monthYear(latest.issued)}</dd>
+            </div>
+          </dl>
           <a
             href={credlyProfileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-auto inline-flex items-center gap-1.5 self-center border-2 border-lavender/60 px-3 py-1.5 text-lavender hover:bg-lavender hover:text-ink"
+            className="ml-auto inline-flex items-center gap-1.5 self-center border-2 border-lavender/60 px-3 py-1.5 font-pixel text-[11px] uppercase text-lavender hover:bg-lavender hover:text-ink"
           >
             All on Credly <ExternalLink size={12} />
           </a>
-        </dl>
+        </div>
 
         {/* star filters */}
         <fieldset className="relative mt-8 min-w-0">
@@ -195,7 +197,7 @@ export function CredentialsSheet() {
                   >
                     <SolidStar className="h-3 w-3" filled={active} />
                     {f === "All" ? "All" : f}
-                    <span className="opacity-60">{counts.get(f)}</span>
+                    <span className="opacity-80">{counts.get(f)}</span>
                   </button>
                 </li>
               );

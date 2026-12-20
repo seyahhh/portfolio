@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { preload } from "react-dom";
 import { SAY_EVENT } from "./MingMing";
 
 /**
@@ -124,7 +123,16 @@ export function SecretBunny() {
   const seen = useRef(0);
   const nextId = useRef(1);
 
-  preload(SRC, { as: "image" });
+  // Warm the image cache once the page is idle, so the first bunny appears instantly.
+  useEffect(() => {
+    const warm = () => {
+      const img = new window.Image();
+      img.src = SRC;
+    };
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(warm);
+    else window.setTimeout(warm, 2000);
+  }, []);
 
   const spawn = useCallback((kind: Bunny["kind"], x: number, y: number) => {
     setBunnies((list) => (list.length >= MAX_BUNNIES ? list : [...list, { id: nextId.current++, kind, x, y }]));

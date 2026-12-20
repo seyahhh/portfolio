@@ -89,7 +89,7 @@ export function EmailTemplates() {
               onKeyDown={onKey}
               className={cn(
                 "px-3 py-3 text-left font-pixel text-[10px] uppercase leading-snug transition-colors",
-                on ? "bg-violet text-white" : "bg-[#17131f] text-mute hover:bg-[#221a30] hover:text-paper",
+                on ? "bg-violet-fill text-white" : "bg-[#17131f] text-mute hover:bg-[#221a30] hover:text-paper",
               )}
             >
               {x.title}
@@ -105,6 +105,8 @@ export function EmailTemplates() {
         </p>
         <pre
           ref={preRef}
+          tabIndex={0}
+          aria-label={`Email text: ${t.title}`}
           className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap border border-line bg-ink/80 p-4 font-mono text-[13px] leading-relaxed text-paper/90"
         >
           {t.body}
@@ -115,7 +117,7 @@ export function EmailTemplates() {
           <button
             type="button"
             onClick={() => copy(templateText(t), preRef.current)}
-            className="inline-flex items-center gap-2 border-2 border-violet bg-violet px-4 py-2.5 font-pixel text-[10px] uppercase text-white shadow-[3px_3px_0_0_#c9b8ff] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+            className="inline-flex items-center gap-2 border-2 border-violet-fill bg-violet-fill px-4 py-2.5 font-pixel text-[10px] uppercase text-white shadow-[3px_3px_0_0_#c9b8ff] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
           >
             {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
             {copied ? "Copied!" : "Copy email"}

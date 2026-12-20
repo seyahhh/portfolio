@@ -74,7 +74,7 @@ export function Navbar({ items }: { items: NavItem[] }) {
     >
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5" aria-label={`${profile.name}, home`}>
-          <span className="grid h-8 w-8 place-items-center bg-violet font-pixel text-sm font-bold text-white shadow-[2px_2px_0_0_var(--color-lavender)]">
+          <span className="grid h-8 w-8 place-items-center bg-violet-fill font-pixel text-sm font-bold text-white shadow-[2px_2px_0_0_var(--color-lavender)]">
             {profile.initials}
           </span>
           <span className="font-pixel text-sm tracking-wider text-paper uppercase">{profile.shortName}</span>
@@ -106,7 +106,7 @@ export function Navbar({ items }: { items: NavItem[] }) {
           <span className="flex items-center gap-1.5 text-mute">
             CS
             <span className="block h-2 w-10 bg-line">
-              <span className="block h-full w-[80%] bg-violet" />
+              <span className="block h-full w-[80%] bg-violet-fill" />
             </span>
             IS
           </span>

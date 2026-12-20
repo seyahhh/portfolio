@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 
 const kindStyle: Record<TimelineKind, string> = {
   Education: "bg-volt text-ink",
-  Experience: "bg-violet text-white",
-  Leadership: "bg-violet text-white",
+  Experience: "bg-violet-fill text-white",
+  Leadership: "bg-violet-fill text-white",
   Organization: "bg-lavender text-ink",
   Training: "bg-[#7b8cff] text-ink",
   Certification: "bg-emerald-300 text-ink",

@@ -33,7 +33,7 @@ function Bars({ title, rows }: { title: string; rows: [string, number][] }) {
               <span className="font-mono text-xs text-lavender">{n}</span>
             </div>
             <div className="mt-1.5 h-2 bg-line" aria-hidden="true">
-              <div className="h-full bg-violet" style={{ width: `${(n / max) * 100}%` }} />
+              <div className="h-full bg-violet-fill" style={{ width: `${(n / max) * 100}%` }} />
             </div>
           </li>
         ))}

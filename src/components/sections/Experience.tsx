@@ -26,7 +26,7 @@ export function Experience() {
           <li key={t.id} className="relative pb-10 pl-8 sm:pl-12">
             <span
               aria-hidden="true"
-              className={cn("absolute -left-[9px] top-1 h-4 w-4 border-2 border-ink", i === 0 ? "bg-volt" : "bg-violet")}
+              className={cn("absolute -left-[9px] top-1 h-4 w-4 border-2 border-ink", i === 0 ? "bg-volt" : "bg-violet-fill")}
             />
             <Reveal>
               <div className="flex flex-wrap items-center gap-3">

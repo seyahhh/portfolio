@@ -29,7 +29,7 @@ export function Footer() {
         <div className="flex items-center gap-5">
           <FxToggle />
           <MingMingToggle />
-          <p className="font-pixel text-[10px] uppercase text-mute/70" aria-hidden="true">
+          <p className="font-pixel text-[10px] uppercase text-mute" aria-hidden="true">
             ▲▲▼▼◀▶◀▶ B A
           </p>
         </div>

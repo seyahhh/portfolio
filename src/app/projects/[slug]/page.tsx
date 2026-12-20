@@ -211,7 +211,7 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
   return (
     <section>
       <h2 className="mb-5 flex items-center gap-3 font-pixel text-lg uppercase text-paper">
-        <span className="h-3 w-3 bg-violet" aria-hidden="true" />
+        <span className="h-3 w-3 bg-violet-fill" aria-hidden="true" />
         {title}
       </h2>
       {children}

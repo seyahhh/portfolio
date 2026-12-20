@@ -18,7 +18,7 @@ const icons: Record<SkillGroup["icon"], typeof Code2> = {
 
 // Outline accents cycle through the palette, like numbered callout cards.
 const accents = [
-  { border: "border-violet/70", text: "text-violet-bright", bg: "bg-violet" },
+  { border: "border-violet/70", text: "text-violet-bright", bg: "bg-violet-fill" },
   { border: "border-lavender/60", text: "text-lavender", bg: "bg-lavender" },
   { border: "border-[#7b8cff]/60", text: "text-[#9aa6ff]", bg: "bg-[#7b8cff]" },
 ];
