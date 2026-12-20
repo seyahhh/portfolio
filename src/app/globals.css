@@ -12,6 +12,7 @@
   --color-violet: #8b5cf6;     /* primary accent: electric violet */
   --color-violet-bright: #a77bff;
   --color-violet-deep: #5b2fd1;
+  --color-violet-fill: #8050f0; /* fills under white text: passes 4.5:1 */
   --color-lavender: #c9b8ff;   /* secondary accent */
   --color-paper: #f4f1fa;      /* main text */
   --color-mute: #a49cb6;       /* secondary text (AA on ink) */
@@ -37,7 +38,7 @@
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: var(--color-violet);
+    background: var(--color-violet-fill);
     color: white;
   }
   :focus-visible {
@@ -211,3 +212,12 @@
   filter: drop-shadow(1.5px 0 0 #c9b8ff) drop-shadow(-1.5px 0 0 #c9b8ff) drop-shadow(0 1.5px 0 #c9b8ff)
     drop-shadow(0 -1.5px 0 #c9b8ff);
 }
+
+/* First-visit opening screen: hidden for return visitors; page can't scroll while it's up */
+html.intro-seen #opening {
+  display: none;
+}
+html:not(.intro-seen) {
+  overflow: hidden;
+}
+
