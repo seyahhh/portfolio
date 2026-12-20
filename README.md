@@ -71,7 +71,7 @@ to the clipboard. Edit them, and add your booking link, in `src/data/contact.ts`
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | No | Your deployed URL, used for metadata/Open Graph |
+| `NEXT_PUBLIC_SITE_URL` | No | Only for a custom domain. On Vercel the address is picked up automatically (metadata, sitemap, robots) |
 
 Never commit `.env.local`; it's already in `.gitignore`.
 
@@ -97,6 +97,7 @@ git push -u origin main
 3. Framework preset: **Next.js** (auto-detected). Leave build settings at their defaults.
 4. Add the environment variables above if you're using them.
 5. **Deploy.** Every later push to `main` redeploys automatically, and pull requests get preview URLs.
+6. **Turn on Web Analytics:** in the project, open **Analytics → Enable**. The code is already in the site.
 
 ### Static export (optional)
 
@@ -159,6 +160,12 @@ mouse button is held (`src/components/layout/PawCursor.tsx`). The images are gen
 `scripts/make-cursors.py`. Both are skipped on touch screens; reduced-motion visitors still see
 MingMing's expressions, without movement.
 
-## Easter egg
+## Easter eggs
 
-Try the Konami code: ↑ ↑ ↓ ↓ ← → ← → B A.
+- Konami code: ↑ ↑ ↓ ↓ ← → ← → B A.
+- Secret bunny: double-click an empty spot, or type "bunny".
+
+## Opening screen
+
+Shown once per browser on the first visit (`src/components/intro/OpeningScreen.tsx`). To see it again,
+clear the site's storage or run `localStorage.removeItem("fm-intro-seen")` in the browser console.

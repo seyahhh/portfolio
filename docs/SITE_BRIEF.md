@@ -24,7 +24,7 @@ this brief (see "Workflow" at the end).
 | Credentials `/credentials` | Dark sticker | Cat badges, issuer/year/skill breakdowns (built Dec 14, 2026) |
 | Skills `/skills` | Dark | 1–5 self-rated meters |
 | Services `/services` | Dark sticker | 5 services, email inquiry templates |
-| Creative `/creative` | Dark sticker | "Coming soon" with MingMing |
+| Creative `/creative` | Dark sticker | "Coming soon" with the illustration (built Dec 20, 2026) |
 | Contact `/contact` | Dark sticker | Email, links, ready-made emails, booking (built Dec 17, 2026) |
 | Notes `/notes` | – | Built, hidden until the first post |
 | 404 | Dark sticker | Chaotic MingMing |
@@ -60,6 +60,11 @@ this brief (see "Workflow" at the end).
 
 Rules: Skip button always visible; Esc skips; reduced motion shows a still FM + MingMing with an
 "Enter" button; returning visitors skip it; the page loads underneath the whole time.
+Built Dec 20, 2026 as specified (boot log with counts, pixel progress bar, FM tiles → black
+sticker with stars, MingMing peeks when the pointer is near). Any key, click or tap starts;
+auto-opens at about 6.5 s. A script in <head> hides it before paint for return visitors.
+Pending: Freesia sent an Instagram reel (leo.code.art) as a reference for the FM animation;
+Instagram can't be opened from here, so it needs a screen recording or screenshots.
 
 ## 4. Content
 
@@ -247,4 +252,18 @@ Still missing for every project: screenshots.
 - Home keeps the links plus shortcuts to each ready-made email. The Hero's Contact button, the About
   page's "Say hi", and the Projects page's "Get in touch" now open /contact.
 - The resume request email is defined once in `src/data/contact.ts` and reused everywhere.
+
+## Launch basics and quality check (Dec 20, 2026)
+
+- Creative page (`/creative`): "Coming soon" with the illustrated portrait; it will hold photography
+  and photo editing & design. The nav item is now "Creative"; Home's Side quests section links to it.
+- Vercel Web Analytics is installed (`@vercel/analytics`). Turn it on once in the Vercel dashboard:
+  Project → Analytics → Enable. No cookies.
+- `sitemap.xml` (every public page and case study) and `robots.txt` (Notes stays out). The site's
+  address comes from Vercel automatically; set NEXT_PUBLIC_SITE_URL only for a custom domain.
+- Quality check on every page (desktop and phone): no broken internal links, no console errors, no
+  sideways scrolling, one h1 per page, alt text on every image, and an automated accessibility scan
+  (axe, WCAG 2.1 AA) with no serious issues left. Fixes made: a slightly deeper violet
+  (`--color-violet-fill`, #8050f0) behind white text so it passes 4.5:1, brighter small grey text,
+  the Credly link moved out of the stats list, and the email preview can be scrolled by keyboard.
 

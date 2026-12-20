@@ -206,3 +206,5 @@ Creative, Contact, Notes (Days 24–25)
 - Dec 14, 2026: the Credentials page was built early (Day 11 batch). Days 19–20 become buffer days.
 - Dec 14, 2026 (Day 12): project covers, Projects backdrop, empty-field cleanup, and the secret bunny.
 - Dec 17, 2026: the Contact page was built (Day 13 batch, part 1 of the day).
+- Dec 20, 2026 (Day 14): Creative page, sitemap and robots, Vercel Web Analytics, the opening screen,
+  and quality-check fixes.
