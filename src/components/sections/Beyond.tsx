@@ -5,6 +5,8 @@ import { beyondItems } from "@/data/beyond";
 import { projects } from "@/data/projects";
 import type { BeyondItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { ArrowRight } from "lucide-react";
+import { ButtonLink } from "@/components/ui/Button";
 import { Reveal, Section } from "@/components/ui/Section";
 import { PixelSparkle } from "@/components/ui/Pixel";
 
@@ -31,12 +33,10 @@ export function Beyond() {
       className="overflow-hidden"
     >
       {/* Editorial oversized background word */}
-      <p
+      <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-4 top-10 select-none font-pixel text-[22vw] font-bold leading-none text-violet/[0.05] lg:text-[16rem]"
-      >
-        LIFE
-      </p>
+        className="pointer-events-none absolute -right-4 top-10 select-none font-pixel text-[22vw] font-bold leading-none text-violet/[0.05] before:content-['LIFE'] lg:text-[16rem]"
+      />
 
       <div className="grid gap-5 md:grid-cols-6">
         {beyondItems.map((item, i) => {
@@ -92,6 +92,11 @@ export function Beyond() {
             </Reveal>
           );
         })}
+      </div>
+      <div className="relative mt-10">
+        <ButtonLink href="/creative">
+          Visit the Creative page <ArrowRight size={14} />
+        </ButtonLink>
       </div>
     </Section>
   );
